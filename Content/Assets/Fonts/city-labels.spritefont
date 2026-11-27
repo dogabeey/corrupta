@@ -12,6 +12,10 @@
         <End>&#126;</End>
       </CharacterRegion>
       <CharacterRegion>
+        <Start>&#192;</Start>
+        <End>&#255;</End>
+      </CharacterRegion>
+      <CharacterRegion>
         <Start>&#256;</Start>
         <End>&#383;</End>
       </CharacterRegion>
