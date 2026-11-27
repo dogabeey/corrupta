@@ -32,12 +32,14 @@ public sealed class CityMapDefinition
 public sealed class ProvinceMap : IDisposable
 {
     private const int OutlineThickness = 2;
+    private const int LabelLayoutCacheVersion = 1;
 
     private readonly Texture2D _sourceTexture;
     private readonly Color[] _sourcePixels;
     private readonly Rectangle _provinceBounds;
     private readonly Dictionary<uint, CityMapDefinition> _citiesByColor;
     private readonly Dictionary<uint, Rectangle> _cityBoundsByColor;
+    private readonly Dictionary<uint, LabelEndpoints> _cityLabelEndpointsByColor;
     private readonly Texture2D _displayTexture;
     private readonly Texture2D _highlightTexture;
     private CityMapDefinition? _selectedCity;
@@ -51,13 +53,15 @@ public sealed class ProvinceMap : IDisposable
         Color[] sourcePixels,
         Rectangle provinceBounds,
         Dictionary<uint, CityMapDefinition> citiesByColor,
-        Dictionary<uint, Rectangle> cityBoundsByColor)
+        Dictionary<uint, Rectangle> cityBoundsByColor,
+        Dictionary<uint, LabelEndpoints> cityLabelEndpointsByColor)
     {
         _sourceTexture = sourceTexture;
         _sourcePixels = sourcePixels;
         _provinceBounds = provinceBounds;
         _citiesByColor = citiesByColor;
         _cityBoundsByColor = cityBoundsByColor;
+        _cityLabelEndpointsByColor = cityLabelEndpointsByColor;
 
         var displayPixels = new Color[provinceBounds.Width * provinceBounds.Height];
         for (var y = 0; y < provinceBounds.Height; y++)
@@ -129,6 +133,10 @@ public sealed class ProvinceMap : IDisposable
         var citiesByColor = definitions.ToDictionary(city => city.ColorKey);
         var sourcePixels = new Color[sourceTexture.Width * sourceTexture.Height];
         sourceTexture.GetData(sourcePixels);
+        var labelCachePath = GetLabelLayoutCachePath();
+        var cachedLabelEndpoints = LoadLabelEndpoints(
+            labelCachePath, sourceTexture.Width, sourceTexture.Height,
+            sourcePixels, definitions);
 
         var minX = sourceTexture.Width;
         var minY = sourceTexture.Height;
@@ -145,7 +153,8 @@ public sealed class ProvinceMap : IDisposable
                 if (pixel.A == 0 || !citiesByColor.ContainsKey(colorKey))
                     continue;
 
-                provinceExtents[colorKey].Include(x, y);
+                provinceExtents[colorKey].Include(
+                    x, y, calculateHorizontalBounds: cachedLabelEndpoints is null);
                 minX = Math.Min(minX, x);
                 minY = Math.Min(minY, y);
                 maxX = Math.Max(maxX, x);
@@ -163,17 +172,41 @@ public sealed class ProvinceMap : IDisposable
             throw new InvalidDataException(
                 $"The province map image does not contain color '#{missingCity.ColorHex}' for city {missingCity.Id}.");
 
+        Dictionary<uint, LabelEndpoints> labelEndpointsByColor;
+        if (cachedLabelEndpoints is null)
+        {
+            labelEndpointsByColor = provinceExtents.ToDictionary(
+                entry => entry.Key,
+                entry => new LabelEndpoints(
+                    entry.Value.MinX, entry.Value.MinXY,
+                    entry.Value.MaxX, entry.Value.MaxXY));
+            SaveLabelEndpoints(
+                labelCachePath, sourceTexture.Width, sourceTexture.Height,
+                citiesByColor, labelEndpointsByColor);
+        }
+        else
+        {
+            labelEndpointsByColor = cachedLabelEndpoints;
+        }
+
         var bounds = new Rectangle(minX, minY, maxX - minX + 1, maxY - minY + 1);
         var cityBoundsByColor = provinceExtents.ToDictionary(
             entry => entry.Key,
             entry => new Rectangle(
-                entry.Value.MinX - bounds.X,
+                labelEndpointsByColor[entry.Key].StartX - bounds.X,
                 entry.Value.MinY - bounds.Y,
-                entry.Value.MaxX - entry.Value.MinX + 1,
+                labelEndpointsByColor[entry.Key].Width,
                 entry.Value.MaxY - entry.Value.MinY + 1));
+        var localLabelEndpointsByColor = labelEndpointsByColor.ToDictionary(
+            entry => entry.Key,
+            entry => new LabelEndpoints(
+                entry.Value.StartX - bounds.X,
+                entry.Value.StartY - bounds.Y,
+                entry.Value.EndX - bounds.X,
+                entry.Value.EndY - bounds.Y));
         return new ProvinceMap(
             graphicsDevice, sourceTexture, sourcePixels, bounds,
-            citiesByColor, cityBoundsByColor);
+            citiesByColor, cityBoundsByColor, localLabelEndpointsByColor);
     }
 
     public Rectangle GetDestinationRectangle(Viewport viewport, int margin = 24)
@@ -243,9 +276,16 @@ public sealed class ProvinceMap : IDisposable
                 continue;
 
             var provinceBounds = _cityBoundsByColor[city.ColorKey];
+            var labelEndpoints = _cityLabelEndpointsByColor[city.ColorKey];
             var textSize = font.MeasureString(city.Name);
-            var maximumWidth = provinceBounds.Width * scaleX * 0.9f;
-            var maximumHeight = provinceBounds.Height * scaleY * 0.8f;
+            var centerY = (labelEndpoints.StartY + labelEndpoints.EndY + 1) / 2f;
+            var availableHeight = 2f * Math.Min(
+                centerY - provinceBounds.Y,
+                provinceBounds.Y + provinceBounds.Height - centerY);
+            var maximumWidth = labelEndpoints.Width * scaleX * 0.9f;
+            var maximumHeight = Math.Min(
+                provinceBounds.Height * 0.8f,
+                availableHeight * 0.8f) * scaleY;
             var textScale = Math.Min(
                 0.8f,
                 Math.Min(maximumWidth / textSize.X, maximumHeight / textSize.Y));
@@ -253,8 +293,8 @@ public sealed class ProvinceMap : IDisposable
                 continue;
 
             var center = new Vector2(
-                destination.X + (provinceBounds.X + provinceBounds.Width / 2f) * scaleX,
-                destination.Y + (provinceBounds.Y + provinceBounds.Height / 2f) * scaleY);
+                destination.X + (labelEndpoints.StartX + labelEndpoints.EndX + 1) / 2f * scaleX,
+                destination.Y + centerY * scaleY);
             var origin = textSize / 2f;
             spriteBatch.DrawString(
                 font, city.Name, center + new Vector2(1, 1), Color.Black,
@@ -330,20 +370,158 @@ public sealed class ProvinceMap : IDisposable
     private static uint GetColorKey(Color color) =>
         ((uint)color.R << 16) | ((uint)color.G << 8) | color.B;
 
+    private static string GetLabelLayoutCachePath()
+    {
+        var localApplicationData = Environment.GetFolderPath(
+            Environment.SpecialFolder.LocalApplicationData);
+        if (string.IsNullOrWhiteSpace(localApplicationData))
+            throw new InvalidOperationException(
+                "The local application data directory is unavailable.");
+
+        return Path.Combine(
+            localApplicationData, "CorruptaMonoGame", "city-label-layouts.json");
+    }
+
+    private static Dictionary<uint, LabelEndpoints>? LoadLabelEndpoints(
+        string cachePath,
+        int mapWidth,
+        int mapHeight,
+        Color[] sourcePixels,
+        IReadOnlyList<CityMapDefinition> definitions)
+    {
+        if (!File.Exists(cachePath))
+            return null;
+
+        try
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(cachePath));
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object ||
+                !TryReadInt(root, "version", out var version) ||
+                version != LabelLayoutCacheVersion ||
+                !TryReadInt(root, "mapWidth", out var cachedWidth) ||
+                cachedWidth != mapWidth ||
+                !TryReadInt(root, "mapHeight", out var cachedHeight) ||
+                cachedHeight != mapHeight ||
+                !root.TryGetProperty("cities", out var cachedCities) ||
+                cachedCities.ValueKind != JsonValueKind.Object ||
+                cachedCities.EnumerateObject().Count() != definitions.Count)
+            {
+                return null;
+            }
+
+            var endpointsByColor = new Dictionary<uint, LabelEndpoints>();
+            foreach (var city in definitions)
+            {
+                var cityId = city.Id.ToString(CultureInfo.InvariantCulture);
+                if (!cachedCities.TryGetProperty(cityId, out var cachedCity) ||
+                    !TryReadInt(cachedCity, "startX", out var startX) ||
+                    !TryReadInt(cachedCity, "startY", out var startY) ||
+                    !TryReadInt(cachedCity, "endX", out var endX) ||
+                    !TryReadInt(cachedCity, "endY", out var endY) ||
+                    startX < 0 || endX < startX || endX >= mapWidth ||
+                    startY < 0 || startY >= mapHeight ||
+                    endY < 0 || endY >= mapHeight)
+                {
+                    return null;
+                }
+
+                var startPixel = sourcePixels[startY * mapWidth + startX];
+                var endPixel = sourcePixels[endY * mapWidth + endX];
+                if (startPixel.A == 0 || GetColorKey(startPixel) != city.ColorKey ||
+                    endPixel.A == 0 || GetColorKey(endPixel) != city.ColorKey)
+                    return null;
+
+                endpointsByColor.Add(
+                    city.ColorKey,
+                    new LabelEndpoints(startX, startY, endX, endY));
+            }
+
+            return endpointsByColor;
+        }
+        catch (JsonException exception)
+        {
+            throw new InvalidDataException(
+                $"The city label layout cache '{cachePath}' contains invalid JSON.",
+                exception);
+        }
+    }
+
+    private static bool TryReadInt(
+        JsonElement element,
+        string propertyName,
+        out int value)
+    {
+        value = 0;
+        return element.ValueKind == JsonValueKind.Object &&
+            element.TryGetProperty(propertyName, out var property) &&
+            property.ValueKind == JsonValueKind.Number &&
+            property.TryGetInt32(out value);
+    }
+
+    private static void SaveLabelEndpoints(
+        string cachePath,
+        int mapWidth,
+        int mapHeight,
+        Dictionary<uint, CityMapDefinition> citiesByColor,
+        Dictionary<uint, LabelEndpoints> endpointsByColor)
+    {
+        var directory = Path.GetDirectoryName(cachePath);
+        if (string.IsNullOrEmpty(directory))
+            throw new InvalidOperationException(
+                $"Unable to determine the directory for '{cachePath}'.");
+
+        Directory.CreateDirectory(directory);
+        var cache = new
+        {
+            version = LabelLayoutCacheVersion,
+            mapWidth,
+            mapHeight,
+            cities = endpointsByColor.ToDictionary(
+                entry => citiesByColor[entry.Key].Id,
+                entry => new
+                {
+                    startX = entry.Value.StartX,
+                    endX = entry.Value.EndX,
+                    startY = entry.Value.StartY,
+                    endY = entry.Value.EndY
+                })
+        };
+        var temporaryPath = $"{cachePath}.{Guid.NewGuid():N}.tmp";
+        File.WriteAllText(temporaryPath, JsonSerializer.Serialize(
+            cache, new JsonSerializerOptions { WriteIndented = true }));
+        File.Move(temporaryPath, cachePath, overwrite: true);
+    }
+
+    private readonly record struct LabelEndpoints(
+        int StartX, int StartY, int EndX, int EndY)
+    {
+        public int Width => EndX - StartX + 1;
+    }
+
     private sealed class PixelBounds
     {
         public int MinX { get; private set; } = int.MaxValue;
         public int MinY { get; private set; } = int.MaxValue;
         public int MaxX { get; private set; } = -1;
         public int MaxY { get; private set; } = -1;
-        public bool HasPixels => MaxX >= MinX && MaxY >= MinY;
+        public int MinXY { get; private set; } = -1;
+        public int MaxXY { get; private set; } = -1;
+        public bool HasPixels => MaxY >= MinY;
 
-        public void Include(int x, int y)
+        public void Include(int x, int y, bool calculateHorizontalBounds)
         {
-            MinX = Math.Min(MinX, x);
             MinY = Math.Min(MinY, y);
-            MaxX = Math.Max(MaxX, x);
             MaxY = Math.Max(MaxY, y);
+            if (calculateHorizontalBounds)
+            {
+                if (x < MinX)
+                    MinXY = y;
+                if (x > MaxX)
+                    MaxXY = y;
+                MinX = Math.Min(MinX, x);
+                MaxX = Math.Max(MaxX, x);
+            }
         }
     }
 }

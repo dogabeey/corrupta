@@ -79,7 +79,7 @@ Or open the solution in Visual Studio, VS Code or Rider and pick a platform laun
 
 ## Province map
 
-The map uses the color-coded `Maps/turkey-provinces.png` image. City labels are centered and scaled to fit each province's pixel bounds. Their names come from the `CityLabel_<id>` overrides in the original `demo.unity` scene; the ID-to-color table is in `Content/Assets/Maps/cities.json`. Click a province to select it; it gets an inverse-RGB outline and subtle diagonal hatching, while its ID, name, and RGB color appear in the window title.
+The map uses the color-coded `Maps/turkey-provinces.png` image. Each city label is centered between that province's leftmost and rightmost pixels, with its size constrained by the horizontal span and the available vertical bounds. These endpoint pixels are calculated on the first run and cached in `%LOCALAPPDATA%/CorruptaMonoGame/city-label-layouts.json`; later runs reuse them. City names come from the `CityLabel_<id>` overrides in the original `demo.unity` scene; the ID-to-color table is in `Content/Assets/Maps/cities.json`. Click a province to select it; it gets an inverse-RGB outline and subtle diagonal hatching, while its ID, name, and RGB color appear in the window title.
 
 The original regional map, normal map, and height map are also kept under `Content/Assets/Maps/` for later rendering work.
 
