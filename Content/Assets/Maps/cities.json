@@ -1,0 +1,407 @@
+﻿[
+    {
+        "id":  1,
+        "name":  "Hatay",
+        "color":  "323232"
+    },
+    {
+        "id":  2,
+        "name":  "Mersin",
+        "color":  "B28B78"
+    },
+    {
+        "id":  3,
+        "name":  "Antalya",
+        "color":  "373334"
+    },
+    {
+        "id":  4,
+        "name":  "Karaman",
+        "color":  "695B59"
+    },
+    {
+        "id":  5,
+        "name":  "Muğla",
+        "color":  "9052BC"
+    },
+    {
+        "id":  6,
+        "name":  "Adana",
+        "color":  "A69E9A"
+    },
+    {
+        "id":  7,
+        "name":  "Kilis",
+        "color":  "B29476"
+    },
+    {
+        "id":  8,
+        "name":  "Gaziantep",
+        "color":  "4F342F"
+    },
+    {
+        "id":  9,
+        "name":  "Şanlıurfa",
+        "color":  "8C5B3E"
+    },
+    {
+        "id":  10,
+        "name":  "Konya",
+        "color":  "FAD6FF"
+    },
+    {
+        "id":  11,
+        "name":  "Osmaniye",
+        "color":  "595757"
+    },
+    {
+        "id":  12,
+        "name":  "Mardin",
+        "color":  "61683A"
+    },
+    {
+        "id":  13,
+        "name":  "Burdur",
+        "color":  "F6A2A8"
+    },
+    {
+        "id":  14,
+        "name":  "Denizli",
+        "color":  "D480BB"
+    },
+    {
+        "id":  15,
+        "name":  "Kahraman Maraş",
+        "color":  "807B7A"
+    },
+    {
+        "id":  16,
+        "name":  "Şırnak",
+        "color":  "486859"
+    },
+    {
+        "id":  17,
+        "name":  "Niğde",
+        "color":  "CBC6C1"
+    },
+    {
+        "id":  18,
+        "name":  "Hakkari",
+        "color":  "2C3B39"
+    },
+    {
+        "id":  19,
+        "name":  "Isparta",
+        "color":  "EEB59C"
+    },
+    {
+        "id":  20,
+        "name":  "Adıyaman",
+        "color":  "C68556"
+    },
+    {
+        "id":  21,
+        "name":  "Diyarbakır",
+        "color":  "452A1B"
+    },
+    {
+        "id":  22,
+        "name":  "Batman",
+        "color":  "939446"
+    },
+    {
+        "id":  23,
+        "name":  "Aydın",
+        "color":  "7864C6"
+    },
+    {
+        "id":  24,
+        "name":  "Kayseri",
+        "color":  "F6D896"
+    },
+    {
+        "id":  25,
+        "name":  "Siirt",
+        "color":  "5D9B79"
+    },
+    {
+        "id":  26,
+        "name":  "Afyon",
+        "color":  "CEAAED"
+    },
+    {
+        "id":  27,
+        "name":  "Malatya",
+        "color":  "D6A851"
+    },
+    {
+        "id":  28,
+        "name":  "Aksaray",
+        "color":  "E2B27E"
+    },
+    {
+        "id":  29,
+        "name":  "Van",
+        "color":  "86C69A"
+    },
+    {
+        "id":  30,
+        "name":  "İzmir",
+        "color":  "2B4E95"
+    },
+    {
+        "id":  31,
+        "name":  "Bitlis",
+        "color":  "B5E7CB"
+    },
+    {
+        "id":  32,
+        "name":  "Manisa",
+        "color":  "2789CD"
+    },
+    {
+        "id":  33,
+        "name":  "Nevşehir",
+        "color":  "ECEBE7"
+    },
+    {
+        "id":  34,
+        "name":  "Uşak",
+        "color":  "9C8BDB"
+    },
+    {
+        "id":  35,
+        "name":  "Elazığ",
+        "color":  "B47538"
+    },
+    {
+        "id":  36,
+        "name":  "Sivas",
+        "color":  "59CF93"
+    },
+    {
+        "id":  37,
+        "name":  "Bingöl",
+        "color":  "C6B858"
+    },
+    {
+        "id":  38,
+        "name":  "Muş",
+        "color":  "EFDD91"
+    },
+    {
+        "id":  39,
+        "name":  "Ankara",
+        "color":  "F1F2FF"
+    },
+    {
+        "id":  40,
+        "name":  "Kırşehir",
+        "color":  "FCF7BE"
+    },
+    {
+        "id":  41,
+        "name":  "Tunceli",
+        "color":  "724B2C"
+    },
+    {
+        "id":  42,
+        "name":  "Yozgat",
+        "color":  "8AA1F6"
+    },
+    {
+        "id":  43,
+        "name":  "Kütahya",
+        "color":  "42BFE8"
+    },
+    {
+        "id":  44,
+        "name":  "Eskişehir",
+        "color":  "73EFE8"
+    },
+    {
+        "id":  45,
+        "name":  "Erzincan",
+        "color":  "4572E3"
+    },
+    {
+        "id":  46,
+        "name":  "Ağrı",
+        "color":  "494182"
+    },
+    {
+        "id":  47,
+        "name":  "Balıkesir",
+        "color":  "586335"
+    },
+    {
+        "id":  48,
+        "name":  "Erzurum",
+        "color":  "27412D"
+    },
+    {
+        "id":  49,
+        "name":  "Kırıkkale",
+        "color":  "C9D4FD"
+    },
+    {
+        "id":  50,
+        "name":  "Bursa",
+        "color":  "333C24"
+    },
+    {
+        "id":  51,
+        "name":  "Bilecik",
+        "color":  "293F21"
+    },
+    {
+        "id":  52,
+        "name":  "Çanakkale",
+        "color":  "7F8E44"
+    },
+    {
+        "id":  53,
+        "name":  "Çorum",
+        "color":  "C4F129"
+    },
+    {
+        "id":  54,
+        "name":  "Tokat",
+        "color":  "97EDCA"
+    },
+    {
+        "id":  55,
+        "name":  "Gümüşhane",
+        "color":  "42A459"
+    },
+    {
+        "id":  56,
+        "name":  "Iğdır",
+        "color":  "1B2447"
+    },
+    {
+        "id":  57,
+        "name":  "Bayburt",
+        "color":  "3D6F43"
+    },
+    {
+        "id":  58,
+        "name":  "Giresun",
+        "color":  "855F39"
+    },
+    {
+        "id":  59,
+        "name":  "Kars",
+        "color":  "14121D"
+    },
+    {
+        "id":  60,
+        "name":  "Bolu",
+        "color":  "477238"
+    },
+    {
+        "id":  61,
+        "name":  "Amasya",
+        "color":  "D0FFEA"
+    },
+    {
+        "id":  62,
+        "name":  "Çankırı",
+        "color":  "8FD032"
+    },
+    {
+        "id":  63,
+        "name":  "Ordu",
+        "color":  "4C3D2E"
+    },
+    {
+        "id":  64,
+        "name":  "Sakarya",
+        "color":  "FFFFFF"
+    },
+    {
+        "id":  65,
+        "name":  "Trabzon",
+        "color":  "D39741"
+    },
+    {
+        "id":  66,
+        "name":  "Rize",
+        "color":  "F8F644"
+    },
+    {
+        "id":  67,
+        "name":  "Yalova",
+        "color":  "181C19"
+    },
+    {
+        "id":  68,
+        "name":  "Kocaeli",
+        "color":  "FFE0B7"
+    },
+    {
+        "id":  69,
+        "name":  "Düzce",
+        "color":  "FFF089"
+    },
+    {
+        "id":  70,
+        "name":  "Artvin",
+        "color":  "D5DC1D"
+    },
+    {
+        "id":  71,
+        "name":  "Kastamonu",
+        "color":  "B05B2C"
+    },
+    {
+        "id":  72,
+        "name":  "Samsun",
+        "color":  "271F1B"
+    },
+    {
+        "id":  73,
+        "name":  "Ardahan",
+        "color":  "ADB834"
+    },
+    {
+        "id":  74,
+        "name":  "Tekirdağ",
+        "color":  "B9451D"
+    },
+    {
+        "id":  75,
+        "name":  "Edirne",
+        "color":  "F1641F"
+    },
+    {
+        "id":  76,
+        "name":  "Zonguldak",
+        "color":  "F8C53A"
+    },
+    {
+        "id":  77,
+        "name":  "Karabük",
+        "color":  "61A53F"
+    },
+    {
+        "id":  78,
+        "name":  "İstanbul",
+        "color":  "FCA570"
+    },
+    {
+        "id":  79,
+        "name":  "Sinop",
+        "color":  "673931"
+    },
+    {
+        "id":  80,
+        "name":  "Bartın",
+        "color":  "E88A36"
+    },
+    {
+        "id":  81,
+        "name":  "Kırklareli",
+        "color":  "612721"
+    }
+]
