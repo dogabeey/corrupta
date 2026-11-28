@@ -1,3 +1,4 @@
+import { i18n } from "../localization/localization.js";
 import * as THREE from "three";
 
 export class ProvinceMapView {
@@ -10,7 +11,8 @@ export class ProvinceMapView {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setClearColor(0x181c20, 1);
-    this.renderer.domElement.setAttribute("aria-label", "Interactive map of Türkiye");
+    this.renderer.domElement.dataset.i18nAriaLabel = "map.description";
+    this.renderer.domElement.setAttribute("aria-label", i18n.t("map.description"));
     this.renderer.domElement.setAttribute("role", "img");
     container.append(this.renderer.domElement);
   }

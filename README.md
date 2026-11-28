@@ -31,6 +31,14 @@ The production game files are written to `dist/`. Serve that directory through a
 - `src/ui/province-panel.js`: `ProvincePanel` owns statistics presentation and panel animation; neighboring modules handle fullscreen and startup errors.
 - `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
 
+## Localization
+
+English and Turkish catalogs live in `src/localization/en.js` and `tr.js`. Presentation definitions store keys (`labelKey`, `occupationKey`, and HTML `data-i18n` attributes); rendering resolves them through `i18n.t(key, parameters)`. Province names are proper names and remain unchanged. Simulation identifiers and population allocation are independent of the selected language.
+
+Launch with `?lang=en` or `?lang=tr` to select a language. Selection precedence is the URL, saved preference, supported browser languages, then English. The preference is saved when local storage is available. Future game settings can call `i18n.setLanguage("tr")` or `i18n.setLanguage("en")`; static labels, the selected province, number formatting, accessibility labels, and visible errors update without restarting or regenerating the simulation.
+
+Add every player-facing string to both catalogs with the same key and interpolation parameters. Development diagnostics remain in the console.
+
 ## Map and province panel
 
 The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, education, and partisanship, plus a political balance strip and ideology strength rows ordered by population share. Press **Escape** or **X** to close the panel. Press **F11** to toggle fullscreen. The game suppresses the browser context menu, text selection, and native dragging inside the play area.
@@ -41,6 +49,6 @@ All 81 provinces use 2025 resident populations (86,092,168 total) and province-l
 
 Vote shares are a gameplay proxy for ideology, not a survey of residents' beliefs; the electorate's proportions are applied to the entire resident population. The mapping uses the game's existing ideology names: AKP → Conservationism, CHP → Republicanism, MHP/IYI/Zafer → Nationalism, YSP/TIP → Socialism, and YRP → Religionism. Minor parties and independents are combined as OTHER and receive Centrism as a temporary fallback. Coalition candidates on another party's list follow that ballot's party. Ideologies without a mapped electoral counterpart start with zero population.
 
-Groups are generated at startup and remain in memory. Wealth, happiness, education, and partisanship are independent random values in [0, 100). Occupations retain the existing names and are chosen uniformly. BKP/CXP membership remains random because these fictional parties currently have no ideology definitions. Population and ideology totals are deterministic; other attributes change each launch.
+Groups are generated at startup and remain in memory. Wealth, happiness, education, and partisanship are independent random values in [0, 100). Occupations are stored as localization keys and are chosen uniformly. BKP/CXP membership remains random because these fictional parties currently have no ideology definitions. Population and ideology totals are deterministic; other attributes change each launch.
 
 Sources: [2025 province populations, TÜİK ADNKS transcription](https://turkiyeistatistikleri.com/il), [TÜİK 2025 bulletin](https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899), [2023 province vote totals](https://www.gundemar.com/secim-sonuclari/2023-milletvekili-genel-secim-sonuclari), [YSK final-results decision](https://www.ysk.gov.tr/doc/karar/dosya/45639002/2023-1255.pdf). Retrieved 2026-11-28; elections and population intentionally have different reference years.

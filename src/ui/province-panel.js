@@ -1,11 +1,6 @@
+import { i18n } from "../localization/localization.js";
 import { renderIdeologyDistribution } from "./ideology-distribution.js";
 import { calculateCityStatistics } from "../game-data.js";
-
-const numberFormat = new Intl.NumberFormat("tr-TR");
-const decimalFormat = new Intl.NumberFormat("tr-TR", {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
 
 export class ProvincePanel {
   constructor(panel) {
@@ -47,9 +42,10 @@ export class ProvincePanel {
   }
 
   showCity(city) {
+    this.city = city;
     const statistics = calculateCityStatistics(city.citizenGroups);
-    document.querySelector("#province-name").textContent = city.name;
-    document.querySelector("#population-value").textContent = numberFormat.format(
+    this.panel.querySelector("#province-name").textContent = city.name;
+    this.panel.querySelector("#population-value").textContent = i18n.numberFormat.format(
       statistics.population,
     );
     this.renderMetrics(statistics);
@@ -58,24 +54,27 @@ export class ProvincePanel {
 
   renderMetrics(statistics) {
     const metrics = [
-      ["Zenginlik", statistics.wealth],
-      ["Mutluluk", statistics.happiness],
-      ["Eğitim", statistics.education],
-      ["Partizanlık", statistics.partisanship],
+      ["metric.wealth", statistics.wealth],
+      ["metric.happiness", statistics.happiness],
+      ["metric.education", statistics.education],
+      ["metric.partisanship", statistics.partisanship],
     ];
-    const container = document.querySelector("#metrics");
+    const container = this.panel.querySelector("#metrics");
     container.replaceChildren();
 
-    for (const [label, value] of metrics) {
+    for (const [labelKey, value] of metrics) {
       const item = document.createElement("div");
       item.className = "metric";
       const heading = document.createElement("div");
       heading.className = "metric-head";
       const name = document.createElement("span");
-      name.textContent = label;
+      name.textContent = i18n.t(labelKey);
       const formattedValue = document.createElement("span");
       formattedValue.className = "metric-value";
-      formattedValue.textContent = `${decimalFormat.format(value)} / 100`;
+      formattedValue.textContent = i18n.t("metric.value", {
+        value: i18n.decimalFormat.format(value),
+        maximum: i18n.numberFormat.format(100),
+      });
       heading.append(name, formattedValue);
 
       const track = document.createElement("div");

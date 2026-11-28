@@ -1,3 +1,5 @@
+import { i18n } from "../localization/localization.js";
+
 export async function toggleFullscreen(errorElement) {
   try {
     if (document.fullscreenElement) {
@@ -8,7 +10,7 @@ export async function toggleFullscreen(errorElement) {
   } catch (error) {
     console.error("Could not change fullscreen mode.", error);
     errorElement.hidden = false;
-    errorElement.textContent =
-      "Fullscreen could not be enabled. Check your browser's permissions and try again.";
+    errorElement.dataset.i18n = "error.fullscreen";
+    errorElement.textContent = i18n.t(errorElement.dataset.i18n);
   }
 }

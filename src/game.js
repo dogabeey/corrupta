@@ -1,3 +1,4 @@
+import { i18n } from "./localization/localization.js";
 import { loadGameAssets } from "./assets/load-game-assets.js";
 import { prepareMap } from "./map/prepare-map.js";
 import { ProvinceMapView } from "./map/province-map-view.js";
@@ -49,7 +50,15 @@ export class Game {
     this.map.updateHighlight(city);
     this.panel.showCity(city);
     this.panel.setOpen(true);
-    document.title = `Corrupta - ${city.name} (#${city.id}, #${city.color})`;
+    document.title = i18n.t("game.provinceTitle", { city: city.name });
+  }
+
+  refreshLanguage() {
+    const city = this.panel.city;
+    if (city) this.panel.showCity(city);
+    document.title = city
+      ? i18n.t("game.provinceTitle", { city: city.name })
+      : i18n.t("game.title");
   }
 
   resize() {

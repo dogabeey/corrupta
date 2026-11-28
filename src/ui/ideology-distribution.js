@@ -1,10 +1,5 @@
+import { i18n } from "../localization/localization.js";
 import { IDEOLOGY_STYLES } from "../game-data.js";
-
-const percentageFormat = new Intl.NumberFormat("tr-TR", {
-  style: "percent",
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
 
 export function renderIdeologyDistribution(panel, ideologies) {
   const balance = panel.querySelector("#ideology-balance");
@@ -13,7 +8,7 @@ export function renderIdeologyDistribution(panel, ideologies) {
   forces.replaceChildren();
 
   for (const { ideology, share } of ideologies) {
-    const style = IDEOLOGY_STYLES[ideology] ?? { label: ideology, color: "#acb7c0" };
+    const style = IDEOLOGY_STYLES[ideology] ?? { labelKey: "ideology.unknown", color: "#acb7c0" };
     const segment = document.createElement("div");
     segment.className = "ideology-segment";
     segment.style.setProperty("--ideology-color", style.color);
@@ -29,10 +24,10 @@ export function renderIdeologyDistribution(panel, ideologies) {
     marker.setAttribute("aria-hidden", "true");
     const name = document.createElement("span");
     name.className = "ideology-name";
-    name.textContent = style.label;
+    name.textContent = i18n.t(style.labelKey);
     const percentage = document.createElement("span");
     percentage.className = "ideology-share";
-    percentage.textContent = percentageFormat.format(share);
+    percentage.textContent = i18n.percentFormat.format(share);
     const strength = document.createElement("div");
     strength.className = "ideology-strength";
     strength.setAttribute("aria-hidden", "true");

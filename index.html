@@ -6,32 +6,33 @@
     <meta name="theme-color" content="#181c20" />
     <meta
       name="description"
-      content="Explore the provinces of Türkiye and their population statistics."
+      data-i18n-content="game.description"
+      content=""
     />
-    <title>Corrupta</title>
+    <title data-i18n="game.title"></title>
   </head>
   <body>
     <main id="app">
-      <div id="map" aria-label="Interactive map of Türkiye's provinces"></div>
-      <aside id="province-panel" class="province-panel" aria-label="Province information" aria-hidden="true">
+      <div id="map" data-i18n-aria-label="map.description"></div>
+      <aside id="province-panel" class="province-panel" data-i18n-aria-label="province.description" aria-hidden="true">
         <div class="panel-topline">
-          <span>İLİN POLİTİK DURUMU</span>
-          <button id="close-panel" class="close-button" type="button" aria-label="Close province information">×</button>
+          <span data-i18n="province.heading"></span>
+          <button id="close-panel" class="close-button" type="button" data-i18n-aria-label="province.close" data-i18n="province.closeSymbol"></button>
         </div>
         <h1 id="province-name"></h1>
         <div class="panel-rule"></div>
         <section class="population-section" aria-labelledby="population-label">
-          <span id="population-label" class="section-label">TOPLAM NÜFUS</span>
+          <span id="population-label" class="section-label" data-i18n="province.population"></span>
           <strong id="population-value" class="population-value"></strong>
-          <span class="section-note">Nüfusa göre ağırlıklı ortalamalar</span>
+          <span class="section-note" data-i18n="province.weightedAverages"></span>
         </section>
-        <section id="metrics" class="metrics" aria-label="Province statistics"></section>
+        <section id="metrics" class="metrics" data-i18n-aria-label="province.statistics"></section>
         <section class="ideology-section" aria-labelledby="ideology-heading">
-          <h2 id="ideology-heading">İDEOLOJİK DAĞILIM</h2>
+          <h2 id="ideology-heading" data-i18n="province.ideologies"></h2>
           <div id="ideology-balance" class="ideology-balance" aria-hidden="true"></div>
           <ul id="ideology-forces" class="ideology-forces"></ul>
         </section>
-        <div class="panel-footnote">Kapat: X / Esc</div>
+        <div class="panel-footnote" data-i18n="province.closeShortcut"></div>
       </aside>
       <div id="load-error" class="load-error" role="alert" hidden></div>
     </main>

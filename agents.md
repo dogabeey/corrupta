@@ -31,6 +31,7 @@
 - After making UI-related changes, share one or two screenshots of the resulting interface with the user.
 - Keep all Settings buttons consistent in width and height, including toggles, tabs, and action buttons.
 - Add every new interface copy to the localization system, even if it is only in English. Do not hardcode any text in the UI.
+- Text fields and presentation definitions must store localization keys rather than translated strings. Resolve keys when rendering, provide both English and Turkish translations, and format numbers using the selected language. Keep simulation identifiers independent of the display language.
 - Always create png files for the newly created UI, do not rely on *.svg.
 - Treat all interface copy as player-facing product text. Do not expose implementation details, developer instructions, internal limits, debug state, or acceptance criteria in the UI.
 - Keep labels concise. Show only information the player needs to understand the current choice, action, or game state.
