@@ -83,6 +83,10 @@ The map uses the color-coded `Maps/turkey-provinces.png` image. Each city label 
 
 The original regional map, normal map, and height map are also kept under `Content/Assets/Maps/` for later rendering work.
 
+## Citizen groups
+
+Each province starts with five citizen groups, each representing 100,000 people. Groups receive a party, ideology, occupation, wealth, happiness, education, and partisanship. Party, ideology, and occupation choices are equally weighted; occupation-specific attribute ranges and definition names come from the original Unity project. Groups are generated at startup and are currently in-memory only.
+
 ## Replacing the placeholder art
 
 All project artwork is located under `Resources/`, linked into the projects that need them. Replace the files in place and keep the names, and every platform that uses one picks up the change.

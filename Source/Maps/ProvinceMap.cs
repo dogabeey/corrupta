@@ -26,7 +26,17 @@ public sealed class CityMapDefinition
     [JsonIgnore]
     public uint ColorKey { get; private set; }
 
+    [JsonIgnore]
+    public IReadOnlyList<CitizenGroup> CitizenGroups { get; private set; } =
+        Array.Empty<CitizenGroup>();
+
+    [JsonIgnore]
+    public long Population =>
+        (long)CitizenGroups.Count * CitizenGroup.PopulationPerGroup;
+
     internal void SetColorKey(uint colorKey) => ColorKey = colorKey;
+    internal void InitializeCitizenGroups(int count, Random random) =>
+        CitizenGroups = CitizenGroupGenerator.Generate(count, random);
 }
 
 public sealed class ProvinceMap : IDisposable
@@ -98,6 +108,7 @@ public sealed class ProvinceMap : IDisposable
 
         var ids = new HashSet<int>();
         var colors = new HashSet<uint>();
+        var random = new Random();
         foreach (var definition in definitions)
         {
             if (definition.Id <= 0 || !ids.Add(definition.Id))
@@ -120,6 +131,8 @@ public sealed class ProvinceMap : IDisposable
                     $"Duplicate map color '#{definition.ColorHex}' in '{path}'.");
 
             definition.SetColorKey(colorKey);
+            definition.InitializeCitizenGroups(
+                CitizenGroupGenerator.InitialGroupsPerCity, random);
         }
 
         return definitions;
