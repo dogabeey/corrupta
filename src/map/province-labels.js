@@ -23,7 +23,7 @@ export function createTextCanvas(width, height, cities, extents, mapBounds) {
     const endY = bounds.maxXY - mapBounds.minY;
     const cityTop = bounds.minY - mapBounds.minY;
     const cityBottom = bounds.maxY - mapBounds.minY;
-    const centerY = (startY + endY + 1) / 2;
+    const centerY = (cityTop + cityBottom) / 2;
     const rotation = Math.atan2(endY - startY, endX - startX);
     const measured = context.measureText(city.name);
     const textWidth = measured.width;
