@@ -46,9 +46,9 @@ The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Pr
 
 ## Map navigation
 
-Use the mouse wheel to zoom at the pointer, or drag with the left, middle, or right mouse button to pan. A left click without dragging selects a province. On a touchpad, two-finger scrolling pans and pinching zooms. Zoom ranges from the fitted map (1×) to 8×; panning stops at the map edges. Zoom and focus are preserved as the province panel opens or the window resizes.
+Move the mouse to the edge of the playable map area to pan. Scrolling accelerates toward the edge and stops when the pointer leaves the map, enters the province panel, or the game loses focus. Corner movement has the same maximum speed as movement along one edge.
 
-Browsers do not provide a reliable wheel-device identifier, so stepped wheel events are treated as mouse zoom and smooth pixel scrolling as touchpad panning. **Ctrl + scroll** explicitly zooms and **Shift + scroll** pans, including on devices with ambiguous wheel deltas. Navigation applies only to the map; scrolling inside the province panel retains its normal behavior.
+Hold the middle mouse button to drag the map; the hand cursor appears only while that button is held. Left clicks select provinces, while left and right dragging do not pan. Mouse wheel scrolling, touchpad scrolling, and touchpad pinching zoom at the pointer. Zoom ranges from the fitted map (1x) to 8x; panning stops at map boundaries. Navigation preserves zoom when the panel opens or the window resizes, and does not consume scrolling inside the province panel.
 
 ## Population model
 

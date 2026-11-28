@@ -1,16 +1,9 @@
-// Browsers expose wheel deltas, but no reliable mouse/touchpad device identifier.
-function isSteppedWheel(event) {
-  const delta = Math.abs(event.deltaY);
-  return event.deltaMode !== 0 || (
-    event.deltaX === 0 && delta > 0 && (delta % 100 === 0 || delta % 120 === 0)
-  );
-}
-
 export class MapNavigation {
   constructor(map, onSelect) {
     this.map = map;
     this.onSelect = onSelect;
     this.pointer = null;
+    this.hover = null;
     const element = map.element;
     element.addEventListener("wheel", (event) => this.wheel(event), { passive: false });
     element.addEventListener("pointerdown", (event) => this.pointerDown(event));
@@ -18,24 +11,25 @@ export class MapNavigation {
     element.addEventListener("pointerup", (event) => this.pointerUp(event));
     element.addEventListener("pointercancel", () => this.cancel());
     element.addEventListener("lostpointercapture", () => this.cancel());
+    element.addEventListener("pointerleave", () => { this.hover = null; });
+    element.ownerDocument?.defaultView?.addEventListener("blur", () => this.cancel());
+    element.ownerDocument?.addEventListener("visibilitychange", () => {
+      if (element.ownerDocument.hidden) this.cancel();
+    });
   }
 
   wheel(event) {
     event.preventDefault();
     const unit = event.deltaMode === 1 ? 16
       : event.deltaMode === 2 ? this.map.element.clientHeight : 1;
-    const x = event.deltaX * unit;
     const y = event.deltaY * unit;
-    if (event.ctrlKey || event.metaKey || (!event.shiftKey && isSteppedWheel(event))) {
-      const sensitivity = event.ctrlKey || event.metaKey ? 0.01 : 0.0015;
-      this.map.zoomAt(event.clientX, event.clientY, Math.exp(Math.max(-2, Math.min(2, -y * sensitivity))));
-    } else {
-      this.map.panBy(event.shiftKey && x === 0 ? -y : -x, event.shiftKey && x === 0 ? 0 : -y);
-    }
+    if (y === 0) return;
+    const sensitivity = event.ctrlKey || event.metaKey ? 0.01 : 0.0015;
+    this.map.zoomAt(event.clientX, event.clientY, Math.exp(Math.max(-2, Math.min(2, -y * sensitivity))));
   }
 
   pointerDown(event) {
-    if (this.pointer || !event.isPrimary || ![0, 1, 2].includes(event.button)) return;
+    if (this.pointer || !event.isPrimary || ![0, 1].includes(event.button)) return;
     event.preventDefault();
     this.pointer = {
       id: event.pointerId, button: event.button,
@@ -43,15 +37,22 @@ export class MapNavigation {
       lastX: event.clientX, lastY: event.clientY, dragged: false,
     };
     this.map.element.setPointerCapture(event.pointerId);
+    if (event.button === 1) this.map.element.dataset.panning = "true";
   }
 
   pointerMove(event) {
+    this.hover = event.pointerType === "touch" ? null : { x: event.clientX, y: event.clientY };
     const pointer = this.pointer;
     if (!pointer || pointer.id !== event.pointerId) return;
+    if (pointer.button === 1 && typeof event.buttons === "number" && !(event.buttons & 4)) {
+      this.cancel();
+      return;
+    }
     if (!pointer.dragged && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) < 5) return;
     pointer.dragged = true;
-    this.map.element.dataset.dragging = "true";
-    this.map.panBy(event.clientX - pointer.lastX, event.clientY - pointer.lastY);
+    if (pointer.button === 1) {
+      this.map.panBy(event.clientX - pointer.lastX, event.clientY - pointer.lastY);
+    }
     pointer.lastX = event.clientX;
     pointer.lastY = event.clientY;
   }
@@ -62,14 +63,38 @@ export class MapNavigation {
     this.pointerMove(event);
     const select = !pointer.dragged && pointer.button === 0;
     this.cancel();
-    if (this.map.element.hasPointerCapture(event.pointerId)) {
-      this.map.element.releasePointerCapture(event.pointerId);
-    }
     if (select) this.onSelect(event);
   }
 
   cancel() {
+    const pointer = this.pointer;
     this.pointer = null;
-    delete this.map.element.dataset.dragging;
+    this.hover = null;
+    delete this.map.element.dataset.panning;
+    if (pointer && this.map.element.hasPointerCapture(pointer.id)) {
+      this.map.element.releasePointerCapture(pointer.id);
+    }
+  }
+
+  update(elapsed) {
+    if (!this.hover || this.pointer) return;
+    const bounds = this.map.element.getBoundingClientRect();
+    const width = Math.max(1, bounds.width - this.map.viewport.reservedWidth);
+    const height = bounds.height;
+    const x = this.hover.x - bounds.left;
+    const y = this.hover.y - bounds.top;
+    if (x < 0 || y < 0 || x > width || y > height) return;
+    const band = Math.min(28, width / 4, height / 4);
+    if (band <= 0) return;
+    const strength = (distance) => Math.max(0, 1 - distance / band);
+    let horizontal = strength(x) - strength(width - x);
+    let vertical = strength(y) - strength(height - y);
+    const magnitude = Math.max(1, Math.hypot(horizontal, vertical));
+    horizontal /= magnitude;
+    vertical /= magnitude;
+    if (horizontal || vertical) {
+      const distance = 650 * Math.max(0, Math.min(0.1, elapsed));
+      this.map.panBy(horizontal * distance, vertical * distance);
+    }
   }
 }

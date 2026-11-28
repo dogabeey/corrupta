@@ -76,6 +76,7 @@ export class Game {
     this.lastFrameTime = now;
     this.panel.update(elapsed);
     this.map.updateLayout(this.panel.reservedWidth);
+    this.navigation.update(elapsed);
     this.map.render();
     requestAnimationFrame(this.animate);
   }
