@@ -2,6 +2,7 @@ import { i18n } from "./localization/localization.js";
 import { loadGameAssets } from "./assets/load-game-assets.js";
 import { prepareMap } from "./map/prepare-map.js";
 import { ProvinceMapView } from "./map/province-map-view.js";
+import { MapNavigation } from "./map/map-navigation.js";
 import { ProvincePanel } from "./ui/province-panel.js";
 import { toggleFullscreen } from "./ui/fullscreen.js";
 
@@ -26,7 +27,7 @@ export class Game {
 
   bindEvents() {
     window.addEventListener("resize", this.resize);
-    this.map.element.addEventListener("click", (event) => this.selectAtPointer(event));
+    this.navigation = new MapNavigation(this.map, (event) => this.selectAtPointer(event));
     document.querySelector("#close-panel").addEventListener("click", () => {
       this.panel.setOpen(false);
     });

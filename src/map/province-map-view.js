@@ -1,4 +1,5 @@
 import { i18n } from "../localization/localization.js";
+import { MapViewport } from "./map-viewport.js";
 import * as THREE from "three";
 
 export class ProvinceMapView {
@@ -8,6 +9,7 @@ export class ProvinceMapView {
     this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
     this.camera.position.set(0, 0, 10);
     this.layout = null;
+    this.viewport = new MapViewport();
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setClearColor(0x181c20, 1);
@@ -152,15 +154,10 @@ export class ProvinceMapView {
       return;
     }
 
-    const availableWidth = Math.max(1, this.layout.width - reservedWidth);
-    const scale = Math.min(
-      Math.max(1, availableWidth - 48) / this.mapWidth,
-      Math.max(1, this.layout.height - 48) / this.mapHeight,
+    const { rectangle, scale } = this.viewport.update(
+      this.layout.width, this.layout.height, this.mapWidth, this.mapHeight, reservedWidth,
     );
-    const displayWidth = this.mapWidth * scale;
-    const displayHeight = this.mapHeight * scale;
-    const left = (availableWidth - displayWidth) / 2;
-    const top = (this.layout.height - displayHeight) / 2;
+    const { left, top, width: displayWidth, height: displayHeight } = rectangle;
     const centerX = left + displayWidth / 2 - this.layout.width / 2;
     const centerY = this.layout.height / 2 - (top + displayHeight / 2);
 
@@ -174,12 +171,18 @@ export class ProvinceMapView {
       }
     }
 
-    this.layout.mapRectangle = {
-      left,
-      top,
-      width: displayWidth,
-      height: displayHeight,
-    };
+    this.layout.mapRectangle = rectangle;
+  }
+
+  panBy(x, y) {
+    this.viewport.panBy(x, y);
+    this.updateLayout(this.viewport.reservedWidth);
+  }
+
+  zoomAt(clientX, clientY, factor) {
+    const bounds = this.element.getBoundingClientRect();
+    this.viewport.zoomAt(clientX - bounds.left, clientY - bounds.top, factor);
+    this.updateLayout(this.viewport.reservedWidth);
   }
 
   cityAtPointer(event) {

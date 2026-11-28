@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as THREE from "three";
 import { ProvinceMapView } from "./province-map-view.js";
+import { MapViewport } from "./map-viewport.js";
 
 // Exercise layout and picking without requiring a browser WebGL context.
 function createView() {
   const view = Object.create(ProvinceMapView.prototype);
+  view.viewport = new MapViewport();
   view.scene = new THREE.Scene();
   view.mapMesh = new THREE.Object3D();
   view.scene.add(view.mapMesh, new THREE.Object3D());
@@ -50,4 +52,47 @@ test("transparent pixels and clicks outside the map do not select a province", (
   ]) {
     assert.equal(view.cityAtPointer({ clientX: 10 + x, clientY: 20 + y }), undefined);
   }
+});
+
+test("zoom keeps the province under the pointer and preserves picking after pan and resize", () => {
+  const view = createView();
+  view.updateLayout();
+  const pointer = { clientX: 310, clientY: 320 };
+  const original = view.layout.mapRectangle;
+  const fraction = (pointer.clientX - 10 - original.left) / original.width;
+  view.zoomAt(pointer.clientX, pointer.clientY, 3);
+  const zoomed = view.layout.mapRectangle;
+  assert.ok(Math.abs((pointer.clientX - 10 - zoomed.left) / zoomed.width - fraction) < 1e-10);
+  assert.equal(view.cityAtPointer(pointer).name, "Ankara");
+  view.panBy(50, 30);
+  assert.equal(view.cityAtPointer({ clientX: 360, clientY: 350 }).name, "Ankara");
+  for (const reservedWidth of [188, 376]) {
+    view.layout = { width: 1000, height: 700 };
+    view.updateLayout(reservedWidth);
+    assert.equal(view.viewport.zoom, 3);
+    const rectangle = view.layout.mapRectangle;
+    assert.equal(view.cityAtPointer({
+      clientX: 10 + rectangle.left + rectangle.width / 4,
+      clientY: 20 + rectangle.top + rectangle.height / 2,
+    }).name, "Ankara");
+  }
+});
+
+test("zoom and panning are bounded so the map cannot be lost", () => {
+  const view = createView();
+  view.updateLayout();
+  view.zoomAt(410, 320, 1000);
+  assert.equal(view.viewport.zoom, 8);
+  for (const direction of [-1, 1]) {
+    view.panBy(direction * 1e6, direction * 1e6);
+    const rectangle = view.layout.mapRectangle;
+    assert.ok(rectangle.left <= 0);
+    assert.ok(rectangle.top <= 0);
+    assert.ok(rectangle.left + rectangle.width >= 800);
+    assert.ok(rectangle.top + rectangle.height >= 600);
+  }
+  view.zoomAt(410, 320, 0.0001);
+  assert.equal(view.viewport.zoom, 1);
+  assert.equal(view.viewport.centerX, 0.5);
+  assert.equal(view.viewport.centerY, 0.5);
 });

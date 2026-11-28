@@ -6,6 +6,9 @@ test("game input suppresses browser interactions and preserves province controls
   const app = new EventTarget();
   const map = new EventTarget();
   const close = new EventTarget();
+  map.dataset = {};
+  map.setPointerCapture = () => {};
+  map.hasPointerCapture = () => false;
   const document = new EventTarget();
   document.querySelector = (selector) => {
     assert.equal(selector, "#close-panel");
@@ -34,9 +37,13 @@ test("game input suppresses browser interactions and preserves province controls
     assert.equal(app.dispatchEvent(event), false);
     assert.equal(event.defaultPrevented, true);
   }
-  const click = new Event("click");
-  map.dispatchEvent(click);
-  assert.deepEqual(selected, [click]);
+  const pointerEvent = (type) => Object.assign(new Event(type), {
+    isPrimary: true, pointerId: 1, button: 0, clientX: 100, clientY: 100,
+  });
+  map.dispatchEvent(pointerEvent("pointerdown"));
+  const release = pointerEvent("pointerup");
+  map.dispatchEvent(release);
+  assert.deepEqual(selected, [release]);
   close.dispatchEvent(new Event("click"));
   assert.equal(game.panel.isOpen, false);
   for (const key of ["Escape", "x", "X"]) {

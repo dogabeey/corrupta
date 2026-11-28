@@ -28,6 +28,7 @@ The production game files are written to `dist/`. Serve that directory through a
 - `src/assets/load-game-assets.js`: loads map assets and initializes provinces.
 - `src/map/prepare-map.js` and `province-labels.js`: prepare map pixels, bounds, and label canvases without shared application state.
 - `src/map/province-map-view.js`: `ProvinceMapView` owns the Three.js scene, selection overlay, map layout, and pointer picking.
+- `src/map/map-viewport.js` and `map-navigation.js`: bounded viewport state and mouse/touchpad navigation, separate from rendering and province selection.
 - `src/ui/province-panel.js`: `ProvincePanel` owns statistics presentation and panel animation; neighboring modules handle fullscreen and startup errors.
 - `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
 
@@ -42,6 +43,12 @@ Add every player-facing string to both catalogs with the same key and interpolat
 ## Map and province panel
 
 The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, education, and partisanship, plus a political balance strip and ideology strength rows ordered by population share. Press **Escape** or **X** to close the panel. Press **F11** to toggle fullscreen. The game suppresses the browser context menu, text selection, and native dragging inside the play area.
+
+## Map navigation
+
+Use the mouse wheel to zoom at the pointer, or drag with the left, middle, or right mouse button to pan. A left click without dragging selects a province. On a touchpad, two-finger scrolling pans and pinching zooms. Zoom ranges from the fitted map (1×) to 8×; panning stops at the map edges. Zoom and focus are preserved as the province panel opens or the window resizes.
+
+Browsers do not provide a reliable wheel-device identifier, so stepped wheel events are treated as mouse zoom and smooth pixel scrolling as touchpad panning. **Ctrl + scroll** explicitly zooms and **Shift + scroll** pans, including on devices with ambiguous wheel deltas. Navigation applies only to the map; scrolling inside the province panel retains its normal behavior.
 
 ## Population model
 
