@@ -87,14 +87,14 @@ export class MapNavigation {
     const band = Math.min(28, width / 4, height / 4);
     if (band <= 0) return;
     const strength = (distance) => Math.max(0, 1 - distance / band);
-    let horizontal = strength(x) - strength(width - x);
-    let vertical = strength(y) - strength(height - y);
-    const magnitude = Math.max(1, Math.hypot(horizontal, vertical));
-    horizontal /= magnitude;
-    vertical /= magnitude;
-    if (horizontal || vertical) {
+    const edgeStrength = Math.max(strength(x), strength(width - x), strength(y), strength(height - y));
+    if (edgeStrength > 0) {
+      const horizontal = 1 - 2 * x / width;
+      const vertical = 1 - 2 * y / height;
+      // Preserve full speed on the primary axis while steering toward the pointer.
+      const factor = edgeStrength / Math.max(Math.abs(horizontal), Math.abs(vertical));
       const distance = 650 * Math.max(0, Math.min(0.1, elapsed));
-      this.map.panBy(horizontal * distance, vertical * distance);
+      this.map.panBy(horizontal * factor * distance, vertical * factor * distance);
     }
   }
 }

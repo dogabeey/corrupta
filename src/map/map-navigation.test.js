@@ -122,12 +122,43 @@ test("edge scrolling is time-based, stops away from edges, and ignores the panel
   assert.equal(pans.length, 3);
 });
 
-test("corners do not scroll faster and middle dragging suspends edge scrolling", () => {
+test("corners retain full speed on both axes and middle dragging suspends edge scrolling", () => {
   const { dispatch, navigation, pans } = fixture();
   dispatch("pointermove", { clientX: 10, clientY: 20 });
   navigation.update(0.016);
-  assert.ok(Math.abs(Math.hypot(...pans[0]) - 650 * 0.016) < 1e-10);
+  assert.deepEqual(pans[0], [650 * 0.016, 650 * 0.016]);
   dispatch("pointerdown", { button: 1 });
   navigation.update(0.016);
   assert.equal(pans.length, 1);
+});
+
+test("every edge steers along the other axis according to pointer position", () => {
+  const { dispatch, navigation, pans } = fixture();
+  const distance = 650 * 0.016;
+  for (const [x, y, expectedX, expectedY] of [
+    [0, 150, 1, 0.5], [0, 300, 1, 0], [0, 450, 1, -0.5],
+    [800, 150, -1, 0.5], [800, 450, -1, -0.5],
+    [200, 0, 0.5, 1], [400, 0, 0, 1], [600, 0, -0.5, 1],
+    [200, 600, 0.5, -1], [600, 600, -0.5, -1],
+  ]) {
+    dispatch("pointermove", { clientX: 10 + x, clientY: 20 + y });
+    navigation.update(0.016);
+    assert.ok(Math.abs(pans.at(-1)[0] - expectedX * distance) < 1e-10);
+    assert.ok(Math.abs(pans.at(-1)[1] - expectedY * distance) < 1e-10);
+  }
+});
+
+test("steering uses the playable area center and fades smoothly inside the edge band", () => {
+  const { dispatch, navigation, pans, map } = fixture();
+  map.viewport.reservedWidth = 376;
+  dispatch("pointermove", { clientX: 10, clientY: 170 });
+  navigation.update(0.016);
+  const full = pans.at(-1);
+  dispatch("pointermove", { clientX: 24, clientY: 170 });
+  navigation.update(0.016);
+  assert.equal(pans.at(-1)[0], full[0] / 2);
+  dispatch("pointermove", { clientX: 10 + 424 / 2, clientY: 20 });
+  navigation.update(0.016);
+  assert.equal(pans.at(-1)[0], 0);
+  assert.equal(pans.at(-1)[1], 650 * 0.016);
 });

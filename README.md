@@ -46,7 +46,7 @@ The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Pr
 
 ## Map navigation
 
-Move the mouse to the edge of the playable map area to pan. Scrolling accelerates toward the edge and stops when the pointer leaves the map, enters the province panel, or the game loses focus. Corner movement has the same maximum speed as movement along one edge.
+Move the mouse to the edge of the playable map area to pan. Scrolling accelerates toward the edge and stops when the pointer leaves the map, enters the province panel, or the game loses focus. At an edge, the primary axis retains full speed while the other axis follows the pointer position relative to the playable area center. At corners, both axes move at full speed.
 
 Hold the middle mouse button to drag the map; the hand cursor appears only while that button is held. Left clicks select provinces, while left and right dragging do not pan. Mouse wheel scrolling, touchpad scrolling, and touchpad pinching zoom at the pointer. Zoom ranges from the fitted map (1x) to 8x; panning stops at map boundaries. Navigation preserves zoom when the panel opens or the window resizes, and does not consume scrolling inside the province panel.
 
