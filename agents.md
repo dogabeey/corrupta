@@ -4,6 +4,15 @@
 - If I say "Forget that", it means that I want you to remove that instruction from your memory and this document.
 - Do not use imagegen or any other image generation tool unless I specify.
 
+# Simulation Game Direction
+
+- Treat Corrupta as an HTML5 simulation game. HTML5 and the browser are runtime technologies; they do not define the product as a website or web application.
+- Design and implement features using simulation game practices: explicit game state, simulation systems, a game loop, player commands, and game-focused input and rendering. Keep simulation logic independent of presentation and browser APIs where practical.
+- Build interfaces around the game world, player decisions, and simulation feedback. Use game HUDs, menus, and contextual panels appropriate to the simulation.
+- Avoid website, SaaS, admin dashboard, and development-tool conventions in the game interface, including generic web notifications, onboarding banners, technical status messages, and explanatory cards unrelated to gameplay.
+- Show information and feedback only when they help the player understand the simulation or take an action. Keep setup instructions, implementation details, and developer diagnostics in documentation or development tools.
+- Apply this direction to future code, interface design, and player-facing copy. Choose patterns because they serve the simulation game, rather than because they are common in web projects.
+
 # Project Development Guidelines
 - Try to keep different features in separate files and modules. Avoid creating a single file with many unrelated features.
 - SOLID principles should be followed when designing classes and modules. Avoid creating large, monolithic classes that handle many unrelated responsibilities.
