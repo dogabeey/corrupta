@@ -21,6 +21,16 @@ npm run preview
 
 The production site is written to `dist/`. Deploy that directory to any static web host. The map and province data are copied from `Content/Assets/` by Vite.
 
+## Source structure
+
+- `src/main.js`: stylesheet import and application startup.
+- `src/game.js`: `Game` coordinates loading, input events, resize, and the animation loop.
+- `src/assets/load-game-assets.js`: loads map assets and initializes provinces.
+- `src/map/prepare-map.js` and `province-labels.js`: prepare map pixels, bounds, and label canvases without shared application state.
+- `src/map/province-map-view.js`: `ProvinceMapView` owns the Three.js scene, selection overlay, map layout, and pointer picking.
+- `src/ui/province-panel.js`: `ProvincePanel` owns statistics presentation and panel animation; neighboring modules handle fullscreen and startup errors.
+- `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
+
 ## Map and province panel
 
 The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, education, and partisanship, plus an ideology pie chart and legend. Press **Escape** or **X** to close the panel. Use the fullscreen button to enter or leave fullscreen; browsers require fullscreen to be initiated by a user action.
