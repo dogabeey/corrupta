@@ -278,6 +278,15 @@ public sealed class ProvinceMap : IDisposable
             var provinceBounds = _cityBoundsByColor[city.ColorKey];
             var labelEndpoints = _cityLabelEndpointsByColor[city.ColorKey];
             var textSize = font.MeasureString(city.Name);
+            var rotation = MathF.Atan2(
+                (labelEndpoints.EndY - labelEndpoints.StartY) * scaleY,
+                (labelEndpoints.EndX - labelEndpoints.StartX) * scaleX);
+            var absoluteCosine = MathF.Abs(MathF.Cos(rotation));
+            var absoluteSine = MathF.Abs(MathF.Sin(rotation));
+            var rotatedTextWidth =
+                absoluteCosine * textSize.X + absoluteSine * textSize.Y;
+            var rotatedTextHeight =
+                absoluteSine * textSize.X + absoluteCosine * textSize.Y;
             var centerY = (labelEndpoints.StartY + labelEndpoints.EndY + 1) / 2f;
             var availableHeight = 2f * Math.Min(
                 centerY - provinceBounds.Y,
@@ -288,7 +297,9 @@ public sealed class ProvinceMap : IDisposable
                 availableHeight * 0.8f) * scaleY;
             var textScale = Math.Min(
                 0.8f,
-                Math.Min(maximumWidth / textSize.X, maximumHeight / textSize.Y));
+                Math.Min(
+                    maximumWidth / rotatedTextWidth,
+                    maximumHeight / rotatedTextHeight));
             if (textScale < 0.2f)
                 continue;
 
@@ -298,10 +309,10 @@ public sealed class ProvinceMap : IDisposable
             var origin = textSize / 2f;
             spriteBatch.DrawString(
                 font, city.Name, center + new Vector2(1, 1), Color.Black,
-                0f, origin, textScale, SpriteEffects.None, 0f);
+                rotation, origin, textScale, SpriteEffects.None, 0f);
             spriteBatch.DrawString(
                 font, city.Name, center, Color.White,
-                0f, origin, textScale, SpriteEffects.None, 0f);
+                rotation, origin, textScale, SpriteEffects.None, 0f);
         }
     }
 
