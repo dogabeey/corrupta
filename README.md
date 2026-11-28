@@ -42,7 +42,7 @@ Add every player-facing string to both catalogs with the same key and interpolat
 
 ## Map and province panel
 
-The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, education, and partisanship, plus a political balance strip and ideology strength rows ordered by population share. Press **Escape** or **X** to close the panel. Press **F11** to toggle fullscreen. The game suppresses the browser context menu, text selection, and native dragging inside the play area.
+The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, and education, plus a political balance strip and ideology strength rows ordered by population share. Press **Escape** or **X** to close the panel. Press **F11** to toggle fullscreen. The game suppresses the browser context menu, text selection, and native dragging inside the play area.
 
 ## Map navigation
 

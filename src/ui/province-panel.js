@@ -57,7 +57,6 @@ export class ProvincePanel {
       ["metric.wealth", statistics.wealth],
       ["metric.happiness", statistics.happiness],
       ["metric.education", statistics.education],
-      ["metric.partisanship", statistics.partisanship],
     ];
     const container = this.panel.querySelector("#metrics");
     container.replaceChildren();
