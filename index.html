@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#181c20" />
+    <meta
+      name="description"
+      content="Explore the provinces of Türkiye and their population statistics."
+    />
+    <title>Corrupta</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="map" aria-label="Interactive map of Türkiye's provinces"></div>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-name">CORRUPTA</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-caption">TÜRKİYE</span>
+        </div>
+        <button id="fullscreen-button" class="icon-button" type="button" aria-label="Enter fullscreen" title="Fullscreen (F11)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+          </svg>
+        </button>
+      </header>
+      <div id="map-hint" class="map-hint">Bir ili seçerek nüfus ve siyasi dağılımını inceleyin</div>
+      <aside id="province-panel" class="province-panel" aria-label="Province information" aria-hidden="true">
+        <div class="panel-topline">
+          <span>İLİN POLİTİK DURUMU</span>
+          <button id="close-panel" class="close-button" type="button" aria-label="Close province information">×</button>
+        </div>
+        <h1 id="province-name"></h1>
+        <div class="panel-rule"></div>
+        <section class="population-section" aria-labelledby="population-label">
+          <span id="population-label" class="section-label">TOPLAM NÜFUS</span>
+          <strong id="population-value" class="population-value"></strong>
+          <span class="section-note">Nüfusa göre ağırlıklı ortalamalar</span>
+        </section>
+        <section id="metrics" class="metrics" aria-label="Province statistics"></section>
+        <section class="ideology-section" aria-labelledby="ideology-heading">
+          <h2 id="ideology-heading">İDEOLOJİK DAĞILIM</h2>
+          <div class="ideology-overview">
+            <div id="ideology-chart" class="pie-chart" role="img"></div>
+            <div class="chart-copy">
+              <span>Nüfus payı</span>
+              <strong id="ideology-count"></strong>
+              <b>%100</b>
+            </div>
+          </div>
+          <ul id="ideology-legend" class="ideology-legend"></ul>
+        </section>
+        <div class="panel-footnote">Kapat: X / Esc</div>
+      </aside>
+      <div id="load-error" class="load-error" role="alert" hidden></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

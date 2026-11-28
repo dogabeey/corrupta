@@ -1,20 +1,13 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "CorruptaMonoGame (DesktopVK)",
-            "type": "dotnet",
-            "request": "launch",
-            "projectPath": "${workspaceFolder}/Platforms/DesktopVK/CorruptaMonoGame.DesktopVK.csproj",
-            "preLaunchTask": "Build: DesktopVK"
-        }
-        ,
-        {
-            "name": "CorruptaMonoGame (WindowsDX12)",
-            "type": "dotnet",
-            "request": "launch",
-            "projectPath": "${workspaceFolder}/Platforms/WindowsDX12/CorruptaMonoGame.WindowsDX12.csproj",
-            "preLaunchTask": "Build: WindowsDX12"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Corrupta (Web)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Corrupta Web Server"
+    }
+  ]
 }
