@@ -32,6 +32,14 @@ The production game files are written to `dist/`. Serve that directory through a
 - `src/ui/province-panel.js`: `ProvincePanel` owns statistics presentation and panel animation; neighboring modules handle fullscreen and startup errors.
 - `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
 
+## Political parties
+
+`PoliticalParty` in `src/politics/political-party.js` models party identity, localized name and abbreviation keys, color, ideology IDs, founders, founding date, headquarters province, membership, parliamentary seats, status, currency, treasury, and chairperson terms. People are referenced by stable person IDs. `currentChairpersonId` and `formerChairpersonIds` are derived from dated leadership terms; appointments close the current term and preserve the history. Explicit term endings allow leadership vacancies. All dates use simulation calendar dates (`YYYY-MM-DD`), independent of the machine clock.
+
+Treasury amounts are safe integers in minor currency units (for TRY, kuruş). `deposit()` and `spend()` reject invalid amounts, overflow, and overdrafts. `toJSON()` exports party state; passing that state to the constructor restores it.
+
+`createPoliticalParties()` creates fresh BKP and CXP instances in `Game.parties`, keyed by the same IDs used by citizen groups. Historical election party codes remain separate input data for population ideology allocation. Leaders, founders and ideologies are initially unspecified; finances, membership and seats start at zero until scenario data supplies them. Party affiliation does not imply dues-paying membership. This model does not add a party-management interface.
+
 ## Localization
 
 English and Turkish catalogs live in `src/localization/en.js` and `tr.js`. Presentation definitions store keys (`labelKey`, `occupationKey`, and HTML `data-i18n` attributes); rendering resolves them through `i18n.t(key, parameters)`. Province names are proper names and remain unchanged. Simulation identifiers and population allocation are independent of the selected language.
@@ -56,6 +64,6 @@ All 81 provinces use 2025 resident populations (86,092,168 total) and province-l
 
 Vote shares are a gameplay proxy for ideology, not a survey of residents' beliefs; the electorate's proportions are applied to the entire resident population. The mapping uses the game's existing ideology names: AKP → Conservationism, CHP → Republicanism, MHP/IYI/Zafer → Nationalism, YSP/TIP → Socialism, and YRP → Religionism. Minor parties and independents are combined as OTHER and receive Centrism as a temporary fallback. Coalition candidates on another party's list follow that ballot's party. Ideologies without a mapped electoral counterpart start with zero population.
 
-Groups are generated at startup and remain in memory. Wealth, happiness, education, and partisanship are independent random values in [0, 100). Occupations are stored as localization keys and are chosen uniformly. BKP/CXP membership remains random because these fictional parties currently have no ideology definitions. Population and ideology totals are deterministic; other attributes change each launch.
+Groups are generated at startup and remain in memory. Wealth, happiness, education, and partisanship are independent random values in [0, 100). Occupations are stored as localization keys and are chosen uniformly. BKP/CXP affiliation remains random because these fictional parties currently have no ideology definitions. Population and ideology totals are deterministic; other attributes change each launch.
 
 Sources: [2025 province populations, TÜİK ADNKS transcription](https://turkiyeistatistikleri.com/il), [TÜİK 2025 bulletin](https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899), [2023 province vote totals](https://www.gundemar.com/secim-sonuclari/2023-milletvekili-genel-secim-sonuclari), [YSK final-results decision](https://www.ysk.gov.tr/doc/karar/dosya/45639002/2023-1255.pdf). Retrieved 2026-11-28; elections and population intentionally have different reference years.

@@ -1,4 +1,8 @@
 export default {
+  "party.BKP.name": "BKP",
+  "party.BKP.abbreviation": "BKP",
+  "party.CXP.name": "CXP",
+  "party.CXP.abbreviation": "CXP",
   "game.title": "Corrupta",
   "game.provinceTitle": "Corrupta — {city}",
   "game.description": "Türkiye’de geçen bir siyasi simülasyon oyunu.",

@@ -1,3 +1,5 @@
+import { PLAYABLE_PARTY_IDS } from "./politics/party-definitions.js";
+
 export const PARTY_IDEOLOGIES = Object.freeze({
   AKP: "Conservationism",
   CHP: "Republicanism",
@@ -100,7 +102,7 @@ export function generateCitizenGroups(population, partyVotes, random = Math.rand
     for (let left = sizes[index]; left > 0; ) {
       const groupPopulation = Math.min(left, POPULATION_PER_GROUP);
       groups.push({
-        party: random() < 0.5 ? "BKP" : "CXP",
+        party: PLAYABLE_PARTY_IDS[Math.floor(random() * PLAYABLE_PARTY_IDS.length)],
         ideology,
         occupationKey: OCCUPATION_KEYS[Math.floor(random() * OCCUPATION_KEYS.length)],
         wealth: random() * 100,
