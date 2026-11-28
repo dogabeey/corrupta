@@ -85,7 +85,13 @@ The original regional map, normal map, and height map are also kept under `Conte
 
 ## Citizen groups
 
-Each province starts with five citizen groups, each representing 100,000 people. Groups receive a party, ideology, occupation, wealth, happiness, education, and partisanship. Party, ideology, and occupation choices are equally weighted; occupation-specific attribute ranges and definition names come from the original Unity project. Groups are generated at startup and are currently in-memory only.
+All 81 provinces use 2025 resident populations (86,092,168 total) and province-level 2023 parliamentary party votes stored in `Content/Assets/Maps/cities.json`. Map IDs are internal IDs, not license plate codes. Population is allocated proportionally to ideology using largest remainders, then split into groups of at most 100,000 residents. Each group's `Population` is explicit, so small provinces and remainder groups retain their exact population. Consumers must sum population rather than count groups.
+
+Vote shares are a gameplay proxy for ideology, not a survey of residents' beliefs; the electorate's proportions are applied to the entire resident population. The mapping uses existing game strings: AKP → Conservationism (the existing spelling), CHP → Republicanism, MHP/İYİ/Zafer → Nationalism, YSP/TİP → Socialism, YRP → Religionism. The source combines minor parties and independents as OTHER; these receive Centrism as an explicit temporary fallback. Coalition candidates on another party's list follow that ballot's party. Ideologies without a mapped electoral counterpart start with zero population.
+
+Sources: [2025 province populations, TÜİK ADNKS transcription](https://turkiyeistatistikleri.com/il), [TÜİK 2025 bulletin](https://data.tuik.gov.tr/Bulten/Index?p=Adrese-Dayali-Nufus-Kayit-Sistemi-Sonuclari-2025-53899), [2023 province vote totals](https://www.gundemar.com/secim-sonuclari/2023-milletvekili-genel-secim-sonuclari), [YSK final-results decision](https://www.ysk.gov.tr/doc/karar/dosya/45639002/2023-1255.pdf). Retrieved 2026-11-28; elections and population intentionally have different reference years.
+
+Groups are generated at startup and are currently in-memory only. Wealth, happiness, education, and partisanship are independent random values in [0, 100). Occupations retain the existing names and are chosen uniformly. BKP/CXP membership remains random because those fictional parties currently have no ideology definitions. Population and ideology totals are deterministic; other attributes change each launch.
 
 ## Replacing the placeholder art
 

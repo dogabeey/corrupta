@@ -23,6 +23,12 @@ public sealed class CityMapDefinition
     [JsonPropertyName("color")]
     public string ColorHex { get; set; } = string.Empty;
 
+    [JsonPropertyName("population")]
+    public int InitialPopulation { get; set; }
+
+    [JsonPropertyName("partyVotes")]
+    public Dictionary<string, int> PartyVotes { get; set; } = new();
+
     [JsonIgnore]
     public uint ColorKey { get; private set; }
 
@@ -32,11 +38,11 @@ public sealed class CityMapDefinition
 
     [JsonIgnore]
     public long Population =>
-        (long)CitizenGroups.Count * CitizenGroup.PopulationPerGroup;
+        CitizenGroups.Sum(group => (long)group.Population);
 
     internal void SetColorKey(uint colorKey) => ColorKey = colorKey;
-    internal void InitializeCitizenGroups(int count, Random random) =>
-        CitizenGroups = CitizenGroupGenerator.Generate(count, random);
+    internal void InitializeCitizenGroups(Random random) =>
+        CitizenGroups = CitizenGroupGenerator.Generate(InitialPopulation, PartyVotes, random);
 }
 
 public sealed class ProvinceMap : IDisposable
@@ -131,8 +137,7 @@ public sealed class ProvinceMap : IDisposable
                     $"Duplicate map color '#{definition.ColorHex}' in '{path}'.");
 
             definition.SetColorKey(colorKey);
-            definition.InitializeCitizenGroups(
-                CitizenGroupGenerator.InitialGroupsPerCity, random);
+            definition.InitializeCitizenGroups(random);
         }
 
         return definitions;

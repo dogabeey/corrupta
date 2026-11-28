@@ -1,407 +1,1379 @@
-﻿[
-    {
-        "id":  1,
-        "name":  "Hatay",
-        "color":  "323232"
-    },
-    {
-        "id":  2,
-        "name":  "Mersin",
-        "color":  "B28B78"
-    },
-    {
-        "id":  3,
-        "name":  "Antalya",
-        "color":  "373334"
-    },
-    {
-        "id":  4,
-        "name":  "Karaman",
-        "color":  "695B59"
-    },
-    {
-        "id":  5,
-        "name":  "Muğla",
-        "color":  "9052BC"
-    },
-    {
-        "id":  6,
-        "name":  "Adana",
-        "color":  "A69E9A"
-    },
-    {
-        "id":  7,
-        "name":  "Kilis",
-        "color":  "B29476"
-    },
-    {
-        "id":  8,
-        "name":  "Gaziantep",
-        "color":  "4F342F"
-    },
-    {
-        "id":  9,
-        "name":  "Şanlıurfa",
-        "color":  "8C5B3E"
-    },
-    {
-        "id":  10,
-        "name":  "Konya",
-        "color":  "FAD6FF"
-    },
-    {
-        "id":  11,
-        "name":  "Osmaniye",
-        "color":  "595757"
-    },
-    {
-        "id":  12,
-        "name":  "Mardin",
-        "color":  "61683A"
-    },
-    {
-        "id":  13,
-        "name":  "Burdur",
-        "color":  "F6A2A8"
-    },
-    {
-        "id":  14,
-        "name":  "Denizli",
-        "color":  "D480BB"
-    },
-    {
-        "id":  15,
-        "name":  "Kahraman Maraş",
-        "color":  "807B7A"
-    },
-    {
-        "id":  16,
-        "name":  "Şırnak",
-        "color":  "486859"
-    },
-    {
-        "id":  17,
-        "name":  "Niğde",
-        "color":  "CBC6C1"
-    },
-    {
-        "id":  18,
-        "name":  "Hakkari",
-        "color":  "2C3B39"
-    },
-    {
-        "id":  19,
-        "name":  "Isparta",
-        "color":  "EEB59C"
-    },
-    {
-        "id":  20,
-        "name":  "Adıyaman",
-        "color":  "C68556"
-    },
-    {
-        "id":  21,
-        "name":  "Diyarbakır",
-        "color":  "452A1B"
-    },
-    {
-        "id":  22,
-        "name":  "Batman",
-        "color":  "939446"
-    },
-    {
-        "id":  23,
-        "name":  "Aydın",
-        "color":  "7864C6"
-    },
-    {
-        "id":  24,
-        "name":  "Kayseri",
-        "color":  "F6D896"
-    },
-    {
-        "id":  25,
-        "name":  "Siirt",
-        "color":  "5D9B79"
-    },
-    {
-        "id":  26,
-        "name":  "Afyon",
-        "color":  "CEAAED"
-    },
-    {
-        "id":  27,
-        "name":  "Malatya",
-        "color":  "D6A851"
-    },
-    {
-        "id":  28,
-        "name":  "Aksaray",
-        "color":  "E2B27E"
-    },
-    {
-        "id":  29,
-        "name":  "Van",
-        "color":  "86C69A"
-    },
-    {
-        "id":  30,
-        "name":  "İzmir",
-        "color":  "2B4E95"
-    },
-    {
-        "id":  31,
-        "name":  "Bitlis",
-        "color":  "B5E7CB"
-    },
-    {
-        "id":  32,
-        "name":  "Manisa",
-        "color":  "2789CD"
-    },
-    {
-        "id":  33,
-        "name":  "Nevşehir",
-        "color":  "ECEBE7"
-    },
-    {
-        "id":  34,
-        "name":  "Uşak",
-        "color":  "9C8BDB"
-    },
-    {
-        "id":  35,
-        "name":  "Elazığ",
-        "color":  "B47538"
-    },
-    {
-        "id":  36,
-        "name":  "Sivas",
-        "color":  "59CF93"
-    },
-    {
-        "id":  37,
-        "name":  "Bingöl",
-        "color":  "C6B858"
-    },
-    {
-        "id":  38,
-        "name":  "Muş",
-        "color":  "EFDD91"
-    },
-    {
-        "id":  39,
-        "name":  "Ankara",
-        "color":  "F1F2FF"
-    },
-    {
-        "id":  40,
-        "name":  "Kırşehir",
-        "color":  "FCF7BE"
-    },
-    {
-        "id":  41,
-        "name":  "Tunceli",
-        "color":  "724B2C"
-    },
-    {
-        "id":  42,
-        "name":  "Yozgat",
-        "color":  "8AA1F6"
-    },
-    {
-        "id":  43,
-        "name":  "Kütahya",
-        "color":  "42BFE8"
-    },
-    {
-        "id":  44,
-        "name":  "Eskişehir",
-        "color":  "73EFE8"
-    },
-    {
-        "id":  45,
-        "name":  "Erzincan",
-        "color":  "4572E3"
-    },
-    {
-        "id":  46,
-        "name":  "Ağrı",
-        "color":  "494182"
-    },
-    {
-        "id":  47,
-        "name":  "Balıkesir",
-        "color":  "586335"
-    },
-    {
-        "id":  48,
-        "name":  "Erzurum",
-        "color":  "27412D"
-    },
-    {
-        "id":  49,
-        "name":  "Kırıkkale",
-        "color":  "C9D4FD"
-    },
-    {
-        "id":  50,
-        "name":  "Bursa",
-        "color":  "333C24"
-    },
-    {
-        "id":  51,
-        "name":  "Bilecik",
-        "color":  "293F21"
-    },
-    {
-        "id":  52,
-        "name":  "Çanakkale",
-        "color":  "7F8E44"
-    },
-    {
-        "id":  53,
-        "name":  "Çorum",
-        "color":  "C4F129"
-    },
-    {
-        "id":  54,
-        "name":  "Tokat",
-        "color":  "97EDCA"
-    },
-    {
-        "id":  55,
-        "name":  "Gümüşhane",
-        "color":  "42A459"
-    },
-    {
-        "id":  56,
-        "name":  "Iğdır",
-        "color":  "1B2447"
-    },
-    {
-        "id":  57,
-        "name":  "Bayburt",
-        "color":  "3D6F43"
-    },
-    {
-        "id":  58,
-        "name":  "Giresun",
-        "color":  "855F39"
-    },
-    {
-        "id":  59,
-        "name":  "Kars",
-        "color":  "14121D"
-    },
-    {
-        "id":  60,
-        "name":  "Bolu",
-        "color":  "477238"
-    },
-    {
-        "id":  61,
-        "name":  "Amasya",
-        "color":  "D0FFEA"
-    },
-    {
-        "id":  62,
-        "name":  "Çankırı",
-        "color":  "8FD032"
-    },
-    {
-        "id":  63,
-        "name":  "Ordu",
-        "color":  "4C3D2E"
-    },
-    {
-        "id":  64,
-        "name":  "Sakarya",
-        "color":  "FFFFFF"
-    },
-    {
-        "id":  65,
-        "name":  "Trabzon",
-        "color":  "D39741"
-    },
-    {
-        "id":  66,
-        "name":  "Rize",
-        "color":  "F8F644"
-    },
-    {
-        "id":  67,
-        "name":  "Yalova",
-        "color":  "181C19"
-    },
-    {
-        "id":  68,
-        "name":  "Kocaeli",
-        "color":  "FFE0B7"
-    },
-    {
-        "id":  69,
-        "name":  "Düzce",
-        "color":  "FFF089"
-    },
-    {
-        "id":  70,
-        "name":  "Artvin",
-        "color":  "D5DC1D"
-    },
-    {
-        "id":  71,
-        "name":  "Kastamonu",
-        "color":  "B05B2C"
-    },
-    {
-        "id":  72,
-        "name":  "Samsun",
-        "color":  "271F1B"
-    },
-    {
-        "id":  73,
-        "name":  "Ardahan",
-        "color":  "ADB834"
-    },
-    {
-        "id":  74,
-        "name":  "Tekirdağ",
-        "color":  "B9451D"
-    },
-    {
-        "id":  75,
-        "name":  "Edirne",
-        "color":  "F1641F"
-    },
-    {
-        "id":  76,
-        "name":  "Zonguldak",
-        "color":  "F8C53A"
-    },
-    {
-        "id":  77,
-        "name":  "Karabük",
-        "color":  "61A53F"
-    },
-    {
-        "id":  78,
-        "name":  "İstanbul",
-        "color":  "FCA570"
-    },
-    {
-        "id":  79,
-        "name":  "Sinop",
-        "color":  "673931"
-    },
-    {
-        "id":  80,
-        "name":  "Bartın",
-        "color":  "E88A36"
-    },
-    {
-        "id":  81,
-        "name":  "Kırklareli",
-        "color":  "612721"
+[
+    {
+        "id": 1,
+        "name": "Hatay",
+        "color": "323232",
+        "population": 1577531,
+        "partyVotes": {
+            "AKP": 290055,
+            "CHP": 246865,
+            "MHP": 105832,
+            "IYI": 70672,
+            "YSP": 26117,
+            "YRP": 16037,
+            "ZAFER": 11518,
+            "TIP": 75720,
+            "OTHER": 21910
+        }
+    },
+    {
+        "id": 2,
+        "name": "Mersin",
+        "color": "B28B78",
+        "population": 1956428,
+        "partyVotes": {
+            "AKP": 293017,
+            "CHP": 375735,
+            "MHP": 145074,
+            "IYI": 146238,
+            "YSP": 160956,
+            "YRP": 10872,
+            "ZAFER": 22133,
+            "TIP": 24039,
+            "OTHER": 28255
+        }
+    },
+    {
+        "id": 3,
+        "name": "Antalya",
+        "color": "373334",
+        "population": 2777677,
+        "partyVotes": {
+            "AKP": 474127,
+            "CHP": 541779,
+            "MHP": 165978,
+            "IYI": 192310,
+            "YSP": 78592,
+            "YRP": 20992,
+            "ZAFER": 47555,
+            "TIP": 76599,
+            "OTHER": 63352
+        }
+    },
+    {
+        "id": 4,
+        "name": "Karaman",
+        "color": "695B59",
+        "population": 262355,
+        "partyVotes": {
+            "AKP": 67050,
+            "CHP": 31349,
+            "MHP": 29990,
+            "IYI": 18178,
+            "YSP": 804,
+            "YRP": 3763,
+            "ZAFER": 3095,
+            "TIP": 445,
+            "OTHER": 9000
+        }
+    },
+    {
+        "id": 5,
+        "name": "Muğla",
+        "color": "9052BC",
+        "population": 1099547,
+        "partyVotes": {
+            "AKP": 168809,
+            "CHP": 269812,
+            "MHP": 43177,
+            "IYI": 124033,
+            "YSP": 23599,
+            "YRP": 4298,
+            "ZAFER": 12012,
+            "TIP": 40493,
+            "OTHER": 22540
+        }
+    },
+    {
+        "id": 6,
+        "name": "Adana",
+        "color": "A69E9A",
+        "population": 2283609,
+        "partyVotes": {
+            "AKP": 418892,
+            "CHP": 397051,
+            "MHP": 152009,
+            "IYI": 151529,
+            "YSP": 134027,
+            "YRP": 24907,
+            "ZAFER": 29488,
+            "TIP": 31400,
+            "OTHER": 39028
+        }
+    },
+    {
+        "id": 7,
+        "name": "Kilis",
+        "color": "B29476",
+        "population": 157363,
+        "partyVotes": {
+            "AKP": 33192,
+            "CHP": 16869,
+            "MHP": 22931,
+            "IYI": 4892,
+            "YSP": 724,
+            "YRP": 1997,
+            "ZAFER": 1604,
+            "TIP": 0,
+            "OTHER": 1864
+        }
+    },
+    {
+        "id": 8,
+        "name": "Gaziantep",
+        "color": "4F342F",
+        "population": 2222415,
+        "partyVotes": {
+            "AKP": 508623,
+            "CHP": 229230,
+            "MHP": 109463,
+            "IYI": 62015,
+            "YSP": 102998,
+            "YRP": 47350,
+            "ZAFER": 37626,
+            "TIP": 0,
+            "OTHER": 35871
+        }
+    },
+    {
+        "id": 9,
+        "name": "Şanlıurfa",
+        "color": "8C5B3E",
+        "population": 2265800,
+        "partyVotes": {
+            "AKP": 410349,
+            "CHP": 71768,
+            "MHP": 89606,
+            "IYI": 43928,
+            "YSP": 242233,
+            "YRP": 28562,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 69741
+        }
+    },
+    {
+        "id": 10,
+        "name": "Konya",
+        "color": "FAD6FF",
+        "population": 2343409,
+        "partyVotes": {
+            "AKP": 680655,
+            "CHP": 188920,
+            "MHP": 204143,
+            "IYI": 125167,
+            "YSP": 36198,
+            "YRP": 73625,
+            "ZAFER": 42503,
+            "TIP": 4580,
+            "OTHER": 60101
+        }
+    },
+    {
+        "id": 11,
+        "name": "Osmaniye",
+        "color": "595757",
+        "population": 564123,
+        "partyVotes": {
+            "AKP": 108931,
+            "CHP": 56793,
+            "MHP": 96496,
+            "IYI": 42702,
+            "YSP": 6646,
+            "YRP": 6554,
+            "ZAFER": 5734,
+            "TIP": 946,
+            "OTHER": 7108
+        }
+    },
+    {
+        "id": 12,
+        "name": "Mardin",
+        "color": "61683A",
+        "population": 903576,
+        "partyVotes": {
+            "AKP": 105949,
+            "CHP": 28480,
+            "MHP": 13917,
+            "IYI": 4834,
+            "YSP": 242559,
+            "YRP": 4862,
+            "ZAFER": 2077,
+            "TIP": 0,
+            "OTHER": 29575
+        }
+    },
+    {
+        "id": 13,
+        "name": "Burdur",
+        "color": "F6A2A8",
+        "population": 277226,
+        "partyVotes": {
+            "AKP": 64949,
+            "CHP": 55984,
+            "MHP": 25248,
+            "IYI": 20830,
+            "YSP": 1107,
+            "YRP": 2177,
+            "ZAFER": 2596,
+            "TIP": 0,
+            "OTHER": 5993
+        }
+    },
+    {
+        "id": 14,
+        "name": "Denizli",
+        "color": "D480BB",
+        "population": 1060975,
+        "partyVotes": {
+            "AKP": 238415,
+            "CHP": 228230,
+            "MHP": 59346,
+            "IYI": 102254,
+            "YSP": 16763,
+            "YRP": 9660,
+            "ZAFER": 18502,
+            "TIP": 7176,
+            "OTHER": 28706
+        }
+    },
+    {
+        "id": 15,
+        "name": "Kahraman Maraş",
+        "color": "807B7A",
+        "population": 1146278,
+        "partyVotes": {
+            "AKP": 299931,
+            "CHP": 100646,
+            "MHP": 102426,
+            "IYI": 44932,
+            "YSP": 7272,
+            "YRP": 34871,
+            "ZAFER": 10852,
+            "TIP": 0,
+            "OTHER": 26674
+        }
+    },
+    {
+        "id": 16,
+        "name": "Şırnak",
+        "color": "486859",
+        "population": 573666,
+        "partyVotes": {
+            "AKP": 54673,
+            "CHP": 21673,
+            "MHP": 5724,
+            "IYI": 2848,
+            "YSP": 170697,
+            "YRP": 1529,
+            "ZAFER": 3028,
+            "TIP": 0,
+            "OTHER": 4750
+        }
+    },
+    {
+        "id": 17,
+        "name": "Niğde",
+        "color": "CBC6C1",
+        "population": 374492,
+        "partyVotes": {
+            "AKP": 74501,
+            "CHP": 53697,
+            "MHP": 50562,
+            "IYI": 27677,
+            "YSP": 1006,
+            "YRP": 5929,
+            "ZAFER": 3271,
+            "TIP": 466,
+            "OTHER": 5150
+        }
+    },
+    {
+        "id": 18,
+        "name": "Hakkari",
+        "color": "2C3B39",
+        "population": 279681,
+        "partyVotes": {
+            "AKP": 29367,
+            "CHP": 9917,
+            "MHP": 4022,
+            "IYI": 0,
+            "YSP": 95302,
+            "YRP": 2960,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 7117
+        }
+    },
+    {
+        "id": 19,
+        "name": "Isparta",
+        "color": "EEB59C",
+        "population": 445303,
+        "partyVotes": {
+            "AKP": 92260,
+            "CHP": 63466,
+            "MHP": 59172,
+            "IYI": 47922,
+            "YSP": 1980,
+            "YRP": 5268,
+            "ZAFER": 5598,
+            "TIP": 901,
+            "OTHER": 9158
+        }
+    },
+    {
+        "id": 20,
+        "name": "Adıyaman",
+        "color": "C68556",
+        "population": 617821,
+        "partyVotes": {
+            "AKP": 165308,
+            "CHP": 58397,
+            "MHP": 12864,
+            "IYI": 0,
+            "YSP": 38042,
+            "YRP": 15278,
+            "ZAFER": 1955,
+            "TIP": 0,
+            "OTHER": 23095
+        }
+    },
+    {
+        "id": 21,
+        "name": "Diyarbakır",
+        "color": "452A1B",
+        "population": 1852356,
+        "partyVotes": {
+            "AKP": 201339,
+            "CHP": 69014,
+            "MHP": 10307,
+            "IYI": 20016,
+            "YSP": 561272,
+            "YRP": 14032,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 20616
+        }
+    },
+    {
+        "id": 22,
+        "name": "Batman",
+        "color": "939446",
+        "population": 662626,
+        "partyVotes": {
+            "AKP": 93173,
+            "CHP": 25771,
+            "MHP": 3707,
+            "IYI": 0,
+            "YSP": 193029,
+            "YRP": 3477,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 6425
+        }
+    },
+    {
+        "id": 23,
+        "name": "Aydın",
+        "color": "7864C6",
+        "population": 1172107,
+        "partyVotes": {
+            "AKP": 216215,
+            "CHP": 276356,
+            "MHP": 65725,
+            "IYI": 101883,
+            "YSP": 55502,
+            "YRP": 5632,
+            "ZAFER": 17363,
+            "TIP": 0,
+            "OTHER": 29563
+        }
+    },
+    {
+        "id": 24,
+        "name": "Kayseri",
+        "color": "F6D896",
+        "population": 1458991,
+        "partyVotes": {
+            "AKP": 371768,
+            "CHP": 155895,
+            "MHP": 176588,
+            "IYI": 93362,
+            "YSP": 7650,
+            "YRP": 32691,
+            "ZAFER": 29843,
+            "TIP": 3558,
+            "OTHER": 44395
+        }
+    },
+    {
+        "id": 25,
+        "name": "Siirt",
+        "color": "5D9B79",
+        "population": 332369,
+        "partyVotes": {
+            "AKP": 57099,
+            "CHP": 11541,
+            "MHP": 5849,
+            "IYI": 2286,
+            "YSP": 76720,
+            "YRP": 1893,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 4811
+        }
+    },
+    {
+        "id": 26,
+        "name": "Afyon",
+        "color": "CEAAED",
+        "population": 751808,
+        "partyVotes": {
+            "AKP": 208069,
+            "CHP": 87759,
+            "MHP": 76473,
+            "IYI": 59636,
+            "YSP": 1516,
+            "YRP": 14161,
+            "ZAFER": 10605,
+            "TIP": 1027,
+            "OTHER": 12002
+        }
+    },
+    {
+        "id": 27,
+        "name": "Malatya",
+        "color": "D6A851",
+        "population": 755854,
+        "partyVotes": {
+            "AKP": 192042,
+            "CHP": 91465,
+            "MHP": 55134,
+            "IYI": 16757,
+            "YSP": 12717,
+            "YRP": 40276,
+            "ZAFER": 4805,
+            "TIP": 0,
+            "OTHER": 12019
+        }
+    },
+    {
+        "id": 28,
+        "name": "Aksaray",
+        "color": "E2B27E",
+        "population": 441136,
+        "partyVotes": {
+            "AKP": 109790,
+            "CHP": 0,
+            "MHP": 53142,
+            "IYI": 63283,
+            "YSP": 1487,
+            "YRP": 6548,
+            "ZAFER": 3379,
+            "TIP": 631,
+            "OTHER": 12657
+        }
+    },
+    {
+        "id": 29,
+        "name": "Van",
+        "color": "86C69A",
+        "population": 1112013,
+        "partyVotes": {
+            "AKP": 134821,
+            "CHP": 43459,
+            "MHP": 25938,
+            "IYI": 0,
+            "YSP": 287429,
+            "YRP": 16926,
+            "ZAFER": 4101,
+            "TIP": 0,
+            "OTHER": 16950
+        }
+    },
+    {
+        "id": 30,
+        "name": "İzmir",
+        "color": "2B4E95",
+        "population": 4504185,
+        "partyVotes": {
+            "AKP": 747543,
+            "CHP": 1260862,
+            "MHP": 157029,
+            "IYI": 354239,
+            "YSP": 226620,
+            "YRP": 26817,
+            "ZAFER": 72112,
+            "TIP": 85250,
+            "OTHER": 108798
+        }
+    },
+    {
+        "id": 31,
+        "name": "Bitlis",
+        "color": "B5E7CB",
+        "population": 360423,
+        "partyVotes": {
+            "AKP": 64380,
+            "CHP": 0,
+            "MHP": 6216,
+            "IYI": 22914,
+            "YSP": 70825,
+            "YRP": 3667,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 5434
+        }
+    },
+    {
+        "id": 32,
+        "name": "Manisa",
+        "color": "2789CD",
+        "population": 1477756,
+        "partyVotes": {
+            "AKP": 309336,
+            "CHP": 292621,
+            "MHP": 140321,
+            "IYI": 111697,
+            "YSP": 55715,
+            "YRP": 15485,
+            "ZAFER": 22204,
+            "TIP": 0,
+            "OTHER": 40268
+        }
+    },
+    {
+        "id": 33,
+        "name": "Nevşehir",
+        "color": "ECEBE7",
+        "population": 320150,
+        "partyVotes": {
+            "AKP": 78266,
+            "CHP": 34443,
+            "MHP": 41018,
+            "IYI": 32203,
+            "YSP": 978,
+            "YRP": 4042,
+            "ZAFER": 2560,
+            "TIP": 769,
+            "OTHER": 4941
+        }
+    },
+    {
+        "id": 34,
+        "name": "Uşak",
+        "color": "9C8BDB",
+        "population": 374405,
+        "partyVotes": {
+            "AKP": 88535,
+            "CHP": 72365,
+            "MHP": 23023,
+            "IYI": 44303,
+            "YSP": 3225,
+            "YRP": 3527,
+            "ZAFER": 4044,
+            "TIP": 854,
+            "OTHER": 7742
+        }
+    },
+    {
+        "id": 35,
+        "name": "Elazığ",
+        "color": "B47538",
+        "population": 605678,
+        "partyVotes": {
+            "AKP": 143436,
+            "CHP": 73470,
+            "MHP": 40922,
+            "IYI": 8432,
+            "YSP": 25072,
+            "YRP": 13181,
+            "ZAFER": 1952,
+            "TIP": 0,
+            "OTHER": 49933
+        }
+    },
+    {
+        "id": 36,
+        "name": "Sivas",
+        "color": "59CF93",
+        "population": 631401,
+        "partyVotes": {
+            "AKP": 163541,
+            "CHP": 65106,
+            "MHP": 73753,
+            "IYI": 29790,
+            "YSP": 1734,
+            "YRP": 14109,
+            "ZAFER": 7312,
+            "TIP": 1519,
+            "OTHER": 47042
+        }
+    },
+    {
+        "id": 37,
+        "name": "Bingöl",
+        "color": "C6B858",
+        "population": 282299,
+        "partyVotes": {
+            "AKP": 56418,
+            "CHP": 7526,
+            "MHP": 19787,
+            "IYI": 2841,
+            "YSP": 35321,
+            "YRP": 14844,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 7980
+        }
+    },
+    {
+        "id": 38,
+        "name": "Muş",
+        "color": "EFDD91",
+        "population": 389127,
+        "partyVotes": {
+            "AKP": 37769,
+            "CHP": 0,
+            "MHP": 30598,
+            "IYI": 10275,
+            "YSP": 94704,
+            "YRP": 5306,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 5140
+        }
+    },
+    {
+        "id": 39,
+        "name": "Ankara",
+        "color": "F1F2FF",
+        "population": 5910320,
+        "partyVotes": {
+            "AKP": 1233615,
+            "CHP": 1182971,
+            "MHP": 392476,
+            "IYI": 503908,
+            "YSP": 111894,
+            "YRP": 104379,
+            "ZAFER": 130913,
+            "TIP": 45799,
+            "OTHER": 135605
+        }
+    },
+    {
+        "id": 40,
+        "name": "Kırşehir",
+        "color": "FCF7BE",
+        "population": 242777,
+        "partyVotes": {
+            "AKP": 57423,
+            "CHP": 43675,
+            "MHP": 22261,
+            "IYI": 10895,
+            "YSP": 3687,
+            "YRP": 2398,
+            "ZAFER": 2913,
+            "TIP": 591,
+            "OTHER": 4746
+        }
+    },
+    {
+        "id": 41,
+        "name": "Tunceli",
+        "color": "724B2C",
+        "population": 85083,
+        "partyVotes": {
+            "AKP": 6794,
+            "CHP": 18063,
+            "MHP": 3026,
+            "IYI": 1238,
+            "YSP": 24571,
+            "YRP": 548,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 1770
+        }
+    },
+    {
+        "id": 42,
+        "name": "Yozgat",
+        "color": "8AA1F6",
+        "population": 413208,
+        "partyVotes": {
+            "AKP": 111040,
+            "CHP": 0,
+            "MHP": 59775,
+            "IYI": 59689,
+            "YSP": 894,
+            "YRP": 11376,
+            "ZAFER": 3327,
+            "TIP": 479,
+            "OTHER": 8551
+        }
+    },
+    {
+        "id": 43,
+        "name": "Kütahya",
+        "color": "42BFE8",
+        "population": 570478,
+        "partyVotes": {
+            "AKP": 180101,
+            "CHP": 63910,
+            "MHP": 50452,
+            "IYI": 41311,
+            "YSP": 1035,
+            "YRP": 27915,
+            "ZAFER": 6681,
+            "TIP": 973,
+            "OTHER": 13184
+        }
+    },
+    {
+        "id": 44,
+        "name": "Eskişehir",
+        "color": "73EFE8",
+        "population": 927956,
+        "partyVotes": {
+            "AKP": 201243,
+            "CHP": 211413,
+            "MHP": 44101,
+            "IYI": 87012,
+            "YSP": 12042,
+            "YRP": 8799,
+            "ZAFER": 18622,
+            "TIP": 9939,
+            "OTHER": 21128
+        }
+    },
+    {
+        "id": 45,
+        "name": "Erzincan",
+        "color": "4572E3",
+        "population": 239625,
+        "partyVotes": {
+            "AKP": 58073,
+            "CHP": 54883,
+            "MHP": 30090,
+            "IYI": 0,
+            "YSP": 1560,
+            "YRP": 2201,
+            "ZAFER": 1479,
+            "TIP": 368,
+            "OTHER": 2489
+        }
+    },
+    {
+        "id": 46,
+        "name": "Ağrı",
+        "color": "494182",
+        "population": 491489,
+        "partyVotes": {
+            "AKP": 52381,
+            "CHP": 22749,
+            "MHP": 4854,
+            "IYI": 3488,
+            "YSP": 118686,
+            "YRP": 4234,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 5865
+        }
+    },
+    {
+        "id": 47,
+        "name": "Balıkesir",
+        "color": "586335",
+        "population": 1284517,
+        "partyVotes": {
+            "AKP": 302733,
+            "CHP": 279887,
+            "MHP": 71392,
+            "IYI": 132089,
+            "YSP": 17672,
+            "YRP": 18564,
+            "ZAFER": 18419,
+            "TIP": 10693,
+            "OTHER": 30227
+        }
+    },
+    {
+        "id": 48,
+        "name": "Erzurum",
+        "color": "27412D",
+        "population": 736877,
+        "partyVotes": {
+            "AKP": 185669,
+            "CHP": 27737,
+            "MHP": 72308,
+            "IYI": 41618,
+            "YSP": 42464,
+            "YRP": 21648,
+            "ZAFER": 10324,
+            "TIP": 0,
+            "OTHER": 27626
+        }
+    },
+    {
+        "id": 49,
+        "name": "Kırıkkale",
+        "color": "C9D4FD",
+        "population": 282830,
+        "partyVotes": {
+            "AKP": 62428,
+            "CHP": 47155,
+            "MHP": 38098,
+            "IYI": 18233,
+            "YSP": 535,
+            "YRP": 3270,
+            "ZAFER": 2734,
+            "TIP": 0,
+            "OTHER": 4243
+        }
+    },
+    {
+        "id": 50,
+        "name": "Bursa",
+        "color": "333C24",
+        "population": 3263011,
+        "partyVotes": {
+            "AKP": 818245,
+            "CHP": 513841,
+            "MHP": 179716,
+            "IYI": 256609,
+            "YSP": 90149,
+            "YRP": 76269,
+            "ZAFER": 78399,
+            "TIP": 14629,
+            "OTHER": 77830
+        }
+    },
+    {
+        "id": 51,
+        "name": "Bilecik",
+        "color": "293F21",
+        "population": 228995,
+        "partyVotes": {
+            "AKP": 55531,
+            "CHP": 40207,
+            "MHP": 15391,
+            "IYI": 18673,
+            "YSP": 3961,
+            "YRP": 4958,
+            "ZAFER": 3402,
+            "TIP": 1244,
+            "OTHER": 6499
+        }
+    },
+    {
+        "id": 52,
+        "name": "Çanakkale",
+        "color": "7F8E44",
+        "population": 573976,
+        "partyVotes": {
+            "AKP": 123685,
+            "CHP": 139371,
+            "MHP": 25279,
+            "IYI": 65449,
+            "YSP": 7509,
+            "YRP": 3807,
+            "ZAFER": 7908,
+            "TIP": 4835,
+            "OTHER": 13053
+        }
+    },
+    {
+        "id": 53,
+        "name": "Çorum",
+        "color": "C4F129",
+        "population": 519590,
+        "partyVotes": {
+            "AKP": 142048,
+            "CHP": 109716,
+            "MHP": 72382,
+            "IYI": 0,
+            "YSP": 1436,
+            "YRP": 11827,
+            "ZAFER": 5435,
+            "TIP": 1273,
+            "OTHER": 9943
+        }
+    },
+    {
+        "id": 54,
+        "name": "Tokat",
+        "color": "97EDCA",
+        "population": 614141,
+        "partyVotes": {
+            "AKP": 145148,
+            "CHP": 80439,
+            "MHP": 87692,
+            "IYI": 44128,
+            "YSP": 1203,
+            "YRP": 9191,
+            "ZAFER": 5440,
+            "TIP": 1221,
+            "OTHER": 16174
+        }
+    },
+    {
+        "id": 55,
+        "name": "Gümüşhane",
+        "color": "42A459",
+        "population": 138807,
+        "partyVotes": {
+            "AKP": 37149,
+            "CHP": 0,
+            "MHP": 20922,
+            "IYI": 14603,
+            "YSP": 235,
+            "YRP": 2122,
+            "ZAFER": 866,
+            "TIP": 209,
+            "OTHER": 2086
+        }
+    },
+    {
+        "id": 56,
+        "name": "Iğdır",
+        "color": "1B2447",
+        "population": 205071,
+        "partyVotes": {
+            "AKP": 35465,
+            "CHP": 6080,
+            "MHP": 4609,
+            "IYI": 6789,
+            "YSP": 45388,
+            "YRP": 461,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 2847
+        }
+    },
+    {
+        "id": 57,
+        "name": "Bayburt",
+        "color": "3D6F43",
+        "population": 82836,
+        "partyVotes": {
+            "AKP": 29433,
+            "CHP": 0,
+            "MHP": 8175,
+            "IYI": 7980,
+            "YSP": 208,
+            "YRP": 1462,
+            "ZAFER": 672,
+            "TIP": 97,
+            "OTHER": 1019
+        }
+    },
+    {
+        "id": 58,
+        "name": "Giresun",
+        "color": "855F39",
+        "population": 455074,
+        "partyVotes": {
+            "AKP": 129167,
+            "CHP": 61679,
+            "MHP": 47283,
+            "IYI": 39060,
+            "YSP": 725,
+            "YRP": 7507,
+            "ZAFER": 4653,
+            "TIP": 1315,
+            "OTHER": 8461
+        }
+    },
+    {
+        "id": 59,
+        "name": "Kars",
+        "color": "14121D",
+        "population": 268991,
+        "partyVotes": {
+            "AKP": 35498,
+            "CHP": 22942,
+            "MHP": 13670,
+            "IYI": 21555,
+            "YSP": 40227,
+            "YRP": 2795,
+            "ZAFER": 0,
+            "TIP": 0,
+            "OTHER": 4530
+        }
+    },
+    {
+        "id": 60,
+        "name": "Bolu",
+        "color": "477238",
+        "population": 327173,
+        "partyVotes": {
+            "AKP": 77497,
+            "CHP": 46010,
+            "MHP": 49919,
+            "IYI": 15937,
+            "YSP": 1726,
+            "YRP": 6941,
+            "ZAFER": 4083,
+            "TIP": 1148,
+            "OTHER": 7564
+        }
+    },
+    {
+        "id": 61,
+        "name": "Amasya",
+        "color": "D0FFEA",
+        "population": 342242,
+        "partyVotes": {
+            "AKP": 91030,
+            "CHP": 68855,
+            "MHP": 39153,
+            "IYI": 16719,
+            "YSP": 783,
+            "YRP": 4179,
+            "ZAFER": 3510,
+            "TIP": 848,
+            "OTHER": 5879
+        }
+    },
+    {
+        "id": 62,
+        "name": "Çankırı",
+        "color": "8FD032",
+        "population": 200549,
+        "partyVotes": {
+            "AKP": 52138,
+            "CHP": 0,
+            "MHP": 38913,
+            "IYI": 22241,
+            "YSP": 368,
+            "YRP": 3751,
+            "ZAFER": 1905,
+            "TIP": 298,
+            "OTHER": 3577
+        }
+    },
+    {
+        "id": 63,
+        "name": "Ordu",
+        "color": "4C3D2E",
+        "population": 768087,
+        "partyVotes": {
+            "AKP": 226396,
+            "CHP": 121374,
+            "MHP": 63946,
+            "IYI": 49993,
+            "YSP": 998,
+            "YRP": 11618,
+            "ZAFER": 7140,
+            "TIP": 1741,
+            "OTHER": 16863
+        }
+    },
+    {
+        "id": 64,
+        "name": "Sakarya",
+        "color": "FFFFFF",
+        "population": 1123693,
+        "partyVotes": {
+            "AKP": 333955,
+            "CHP": 113692,
+            "MHP": 84836,
+            "IYI": 78651,
+            "YSP": 10295,
+            "YRP": 35773,
+            "ZAFER": 18815,
+            "TIP": 3713,
+            "OTHER": 24364
+        }
+    },
+    {
+        "id": 65,
+        "name": "Trabzon",
+        "color": "D39741",
+        "population": 823323,
+        "partyVotes": {
+            "AKP": 255282,
+            "CHP": 95092,
+            "MHP": 57738,
+            "IYI": 66046,
+            "YSP": 1604,
+            "YRP": 24552,
+            "ZAFER": 9957,
+            "TIP": 1347,
+            "OTHER": 21549
+        }
+    },
+    {
+        "id": 66,
+        "name": "Rize",
+        "color": "F8F644",
+        "population": 346947,
+        "partyVotes": {
+            "AKP": 124173,
+            "CHP": 49450,
+            "MHP": 30148,
+            "IYI": 0,
+            "YSP": 704,
+            "YRP": 11969,
+            "ZAFER": 4074,
+            "TIP": 689,
+            "OTHER": 10262
+        }
+    },
+    {
+        "id": 67,
+        "name": "Yalova",
+        "color": "181C19",
+        "population": 311635,
+        "partyVotes": {
+            "AKP": 59092,
+            "CHP": 50402,
+            "MHP": 19833,
+            "IYI": 16960,
+            "YSP": 9807,
+            "YRP": 3724,
+            "ZAFER": 4053,
+            "TIP": 1778,
+            "OTHER": 8652
+        }
+    },
+    {
+        "id": 68,
+        "name": "Kocaeli",
+        "color": "FFE0B7",
+        "population": 2161171,
+        "partyVotes": {
+            "AKP": 536926,
+            "CHP": 325757,
+            "MHP": 113229,
+            "IYI": 131848,
+            "YSP": 77095,
+            "YRP": 80058,
+            "ZAFER": 43265,
+            "TIP": 0,
+            "OTHER": 51390
+        }
+    },
+    {
+        "id": 69,
+        "name": "Düzce",
+        "color": "FFF089",
+        "population": 415622,
+        "partyVotes": {
+            "AKP": 131985,
+            "CHP": 59971,
+            "MHP": 43256,
+            "IYI": 0,
+            "YSP": 2552,
+            "YRP": 10409,
+            "ZAFER": 5784,
+            "TIP": 1154,
+            "OTHER": 10459
+        }
+    },
+    {
+        "id": 70,
+        "name": "Artvin",
+        "color": "D5DC1D",
+        "population": 167531,
+        "partyVotes": {
+            "AKP": 42117,
+            "CHP": 34330,
+            "MHP": 10964,
+            "IYI": 15247,
+            "YSP": 981,
+            "YRP": 2726,
+            "ZAFER": 1349,
+            "TIP": 1717,
+            "OTHER": 4642
+        }
+    },
+    {
+        "id": 71,
+        "name": "Kastamonu",
+        "color": "B05B2C",
+        "population": 379934,
+        "partyVotes": {
+            "AKP": 114326,
+            "CHP": 54527,
+            "MHP": 38074,
+            "IYI": 19478,
+            "YSP": 548,
+            "YRP": 10394,
+            "ZAFER": 4457,
+            "TIP": 0,
+            "OTHER": 9555
+        }
+    },
+    {
+        "id": 72,
+        "name": "Samsun",
+        "color": "271F1B",
+        "population": 1392403,
+        "partyVotes": {
+            "AKP": 377824,
+            "CHP": 174981,
+            "MHP": 127886,
+            "IYI": 110102,
+            "YSP": 2506,
+            "YRP": 36249,
+            "ZAFER": 19555,
+            "TIP": 5620,
+            "OTHER": 36574
+        }
+    },
+    {
+        "id": 73,
+        "name": "Ardahan",
+        "color": "ADB834",
+        "population": 90392,
+        "partyVotes": {
+            "AKP": 18663,
+            "CHP": 16135,
+            "MHP": 1606,
+            "IYI": 2650,
+            "YSP": 11747,
+            "YRP": 536,
+            "ZAFER": 575,
+            "TIP": 0,
+            "OTHER": 1986
+        }
+    },
+    {
+        "id": 74,
+        "name": "Tekirdağ",
+        "color": "B9451D",
+        "population": 1208441,
+        "partyVotes": {
+            "AKP": 229543,
+            "CHP": 278320,
+            "MHP": 47731,
+            "IYI": 86717,
+            "YSP": 46087,
+            "YRP": 12105,
+            "ZAFER": 17617,
+            "TIP": 11803,
+            "OTHER": 28637
+        }
+    },
+    {
+        "id": 75,
+        "name": "Edirne",
+        "color": "F1641F",
+        "population": 422438,
+        "partyVotes": {
+            "AKP": 65070,
+            "CHP": 112377,
+            "MHP": 21437,
+            "IYI": 59239,
+            "YSP": 5010,
+            "YRP": 1881,
+            "ZAFER": 4255,
+            "TIP": 2947,
+            "OTHER": 9261
+        }
+    },
+    {
+        "id": 76,
+        "name": "Zonguldak",
+        "color": "F8C53A",
+        "population": 585203,
+        "partyVotes": {
+            "AKP": 156428,
+            "CHP": 126851,
+            "MHP": 32729,
+            "IYI": 39892,
+            "YSP": 1292,
+            "YRP": 9934,
+            "ZAFER": 7122,
+            "TIP": 1803,
+            "OTHER": 15962
+        }
+    },
+    {
+        "id": 77,
+        "name": "Karabük",
+        "color": "61A53F",
+        "population": 249614,
+        "partyVotes": {
+            "AKP": 59200,
+            "CHP": 34632,
+            "MHP": 25487,
+            "IYI": 15589,
+            "YSP": 635,
+            "YRP": 13356,
+            "ZAFER": 3339,
+            "TIP": 519,
+            "OTHER": 5370
+        }
+    },
+    {
+        "id": 78,
+        "name": "İstanbul",
+        "color": "FCA570",
+        "population": 15754053,
+        "partyVotes": {
+            "AKP": 3604925,
+            "CHP": 2871421,
+            "MHP": 612302,
+            "IYI": 828532,
+            "YSP": 818786,
+            "YRP": 334365,
+            "ZAFER": 285986,
+            "TIP": 410893,
+            "OTHER": 308664
+        }
+    },
+    {
+        "id": 79,
+        "name": "Sinop",
+        "color": "673931",
+        "population": 225848,
+        "partyVotes": {
+            "AKP": 61813,
+            "CHP": 37316,
+            "MHP": 13149,
+            "IYI": 13922,
+            "YSP": 497,
+            "YRP": 3304,
+            "ZAFER": 2181,
+            "TIP": 1114,
+            "OTHER": 11505
+        }
+    },
+    {
+        "id": 80,
+        "name": "Bartın",
+        "color": "E88A36",
+        "population": 206663,
+        "partyVotes": {
+            "AKP": 48222,
+            "CHP": 41681,
+            "MHP": 31428,
+            "IYI": 0,
+            "YSP": 419,
+            "YRP": 2360,
+            "ZAFER": 1930,
+            "TIP": 0,
+            "OTHER": 5646
+        }
+    },
+    {
+        "id": 81,
+        "name": "Kırklareli",
+        "color": "612721",
+        "population": 379595,
+        "partyVotes": {
+            "AKP": 64071,
+            "CHP": 120259,
+            "MHP": 12119,
+            "IYI": 40662,
+            "YSP": 4437,
+            "YRP": 1714,
+            "ZAFER": 4081,
+            "TIP": 4570,
+            "OTHER": 8446
+        }
     }
 ]
