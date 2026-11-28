@@ -1,6 +1,6 @@
 # Corrupta
 
-Corrupta is a browser-based province map built with HTML5, JavaScript, and Three.js. It runs locally in a modern desktop or mobile browser; there is no native game engine or backend service.
+Corrupta is an HTML5 political simulation game built with JavaScript and Three.js. It runs locally in a modern desktop or mobile browser; there is no native game engine or backend service.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ npm run build
 npm run preview
 ```
 
-The production site is written to `dist/`. Deploy that directory to any static web host. The map and province data are copied from `Content/Assets/` by Vite.
+The production game files are written to `dist/`. Serve that directory through an HTML5-compatible host. The map and province data are copied from `Content/Assets/` by Vite.
 
 ## Source structure
 
@@ -33,7 +33,7 @@ The production site is written to `dist/`. Deploy that directory to any static w
 
 ## Map and province panel
 
-The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, education, and partisanship, plus an ideology pie chart and legend. Press **Escape** or **X** to close the panel. Use the fullscreen button to enter or leave fullscreen; browsers require fullscreen to be initiated by a user action.
+The Three.js scene renders the color-coded `Maps/turkey-provinces.png` image. Province colors are matched against `Maps/cities.json`, which provides each province's name, population, and party vote totals. City labels are positioned from the province pixels. Click a province to select it; the selection receives an inverse-RGB outline and subtle diagonal hatching. The province panel shows its population, population-weighted wealth, happiness, education, and partisanship, plus a political balance strip and ideology strength rows ordered by population share. Press **Escape** or **X** to close the panel. Press **F11** to toggle fullscreen. The game suppresses the browser context menu, text selection, and native dragging inside the play area.
 
 ## Population model
 

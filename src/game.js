@@ -2,16 +2,13 @@ import { loadGameAssets } from "./assets/load-game-assets.js";
 import { prepareMap } from "./map/prepare-map.js";
 import { ProvinceMapView } from "./map/province-map-view.js";
 import { ProvincePanel } from "./ui/province-panel.js";
-import { toggleFullscreen, updateFullscreenButton } from "./ui/fullscreen.js";
+import { toggleFullscreen } from "./ui/fullscreen.js";
 
 export class Game {
   constructor() {
     this.app = document.querySelector("#app");
     this.errorElement = document.querySelector("#load-error");
-    this.panel = new ProvincePanel(
-      document.querySelector("#province-panel"),
-      document.querySelector("#map-hint"),
-    );
+    this.panel = new ProvincePanel(document.querySelector("#province-panel"));
     this.lastFrameTime = performance.now();
     this.resize = this.resize.bind(this);
     this.animate = this.animate.bind(this);
@@ -32,14 +29,10 @@ export class Game {
     document.querySelector("#close-panel").addEventListener("click", () => {
       this.panel.setOpen(false);
     });
-    const fullscreenButton = document.querySelector("#fullscreen-button");
-    fullscreenButton.addEventListener("click", () => {
-      void toggleFullscreen(this.errorElement);
-    });
-    document.addEventListener("fullscreenchange", () => {
-      updateFullscreenButton(fullscreenButton);
-      this.resize();
-    });
+    document.addEventListener("fullscreenchange", this.resize);
+    this.app.addEventListener("contextmenu", (event) => event.preventDefault());
+    this.app.addEventListener("selectstart", (event) => event.preventDefault());
+    this.app.addEventListener("dragstart", (event) => event.preventDefault());
     document.addEventListener("keydown", (event) => {
       if ((event.key === "Escape" || event.key.toLowerCase() === "x") && this.panel.isOpen) {
         this.panel.setOpen(false);
