@@ -1,5 +1,7 @@
 import { PLAYABLE_PARTY_IDS } from "./politics/party-definitions.js";
 import { ELECTORAL_IDEOLOGY_PROFILES } from "./politics/electoral-ideology-profiles.js";
+import { apportion } from "./simulation/apportion.js";
+import { assignLastLocalElectionVotes } from "./elections/citizen-votes.js";
 
 export const OCCUPATION_KEYS = Object.freeze([
   "occupation.academician",
@@ -78,21 +80,7 @@ export function generateCitizenGroups(population, partyVotes, random = Math.rand
     throw new TypeError("Party votes must have a positive total.");
   }
 
-  // Integer arithmetic keeps largest remainders exact for populous provinces.
-  const numerators = ideologyVotes.map(({ votes }) => BigInt(population) * BigInt(votes));
-  const denominator = BigInt(totalVotes);
-  const sizes = numerators.map((numerator) => Number(numerator / denominator));
-  const remaining = population - sizes.reduce((sum, size) => sum + size, 0);
-  const remainders = ideologyVotes
-    .map((_, index) => ({ index, remainder: numerators[index] % denominator }))
-    .sort((left, right) =>
-      left.remainder === right.remainder
-        ? left.index - right.index
-        : left.remainder > right.remainder ? -1 : 1,
-    );
-  for (const entry of remainders.slice(0, remaining)) {
-    sizes[entry.index]++;
-  }
+  const sizes = apportion(population, ideologyVotes.map(({ votes }) => votes));
 
   const groups = [];
   for (let index = 0; index < sizes.length; index++) {
@@ -101,6 +89,7 @@ export function generateCitizenGroups(population, partyVotes, random = Math.rand
       const groupPopulation = Math.min(left, POPULATION_PER_GROUP);
       groups.push({
         party: PLAYABLE_PARTY_IDS[Math.floor(random() * PLAYABLE_PARTY_IDS.length)],
+        lastLocalElectionPartyId: null,
         ideology,
         occupationKey: OCCUPATION_KEYS[Math.floor(random() * OCCUPATION_KEYS.length)],
         wealth: random() * 100,
@@ -159,7 +148,7 @@ export function calculateCityStatistics(groups) {
   };
 }
 
-export function initializeProvinces(definitions, random = Math.random) {
+export function initializeProvinces(definitions, random = Math.random, elections = null) {
   if (!Array.isArray(definitions) || definitions.length === 0) {
     throw new TypeError("No city map definitions found.");
   }
@@ -181,10 +170,17 @@ export function initializeProvinces(definitions, random = Math.random) {
     }
     colors.add(color);
 
+    let citizenGroups = generateCitizenGroups(city.population, city.partyVotes, random);
+    let municipalityPartyId = null;
+    if (elections) {
+      citizenGroups = assignLastLocalElectionVotes(citizenGroups, elections.sourceForProvince(city.id).votes);
+      municipalityPartyId = elections.recordProvince(city.id, citizenGroups).winnerPartyId;
+    }
     return {
       ...city,
       colorKey: color,
-      citizenGroups: generateCitizenGroups(city.population, city.partyVotes, random),
+      citizenGroups,
+      municipalityPartyId,
     };
   });
 }

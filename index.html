@@ -20,6 +20,7 @@
           <button id="close-panel" class="close-button" type="button" data-i18n-aria-label="province.close" data-i18n="province.closeSymbol"></button>
         </div>
         <h1 id="province-name"></h1>
+        <div class="municipality"><span data-i18n="province.municipality"></span><strong id="municipality-party"></strong></div>
         <div class="panel-rule"></div>
         <section class="population-section" aria-labelledby="population-label">
           <span id="population-label" class="section-label" data-i18n="province.population"></span>
@@ -27,10 +28,19 @@
           <span class="section-note" data-i18n="province.weightedAverages"></span>
         </section>
         <section id="metrics" class="metrics" data-i18n-aria-label="province.statistics"></section>
-        <section class="ideology-section" aria-labelledby="ideology-heading">
-          <h2 id="ideology-heading" data-i18n="province.ideologies"></h2>
+        <section id="distribution-section" class="ideology-section">
+          <div class="distribution-tabs" role="tablist" data-i18n-aria-label="province.distributions">
+            <button id="ideology-tab" class="distribution-tab" type="button" role="tab" aria-selected="true" aria-controls="ideology-panel" data-i18n="province.ideologyTab"></button>
+            <button id="party-tab" class="distribution-tab" type="button" role="tab" aria-selected="false" aria-controls="party-panel" tabindex="-1" data-i18n="province.partyTab"></button>
+          </div>
+          <div id="ideology-panel" role="tabpanel" aria-labelledby="ideology-tab" tabindex="0">
           <div id="ideology-balance" class="ideology-balance" aria-hidden="true"></div>
           <ul id="ideology-forces" class="ideology-forces"></ul>
+          </div>
+          <div id="party-panel" role="tabpanel" aria-labelledby="party-tab" tabindex="0" hidden>
+            <div id="party-balance" class="ideology-balance" aria-hidden="true"></div>
+            <ul id="party-forces" class="ideology-forces"></ul>
+          </div>
         </section>
         <div class="panel-footnote" data-i18n="province.closeShortcut"></div>
       </aside>

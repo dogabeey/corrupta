@@ -2,13 +2,17 @@ import { i18n } from "../localization/localization.js";
 import { IDEOLOGY_STYLES } from "../game-data.js";
 
 export function renderIdeologyDistribution(panel, ideologies) {
-  const balance = panel.querySelector("#ideology-balance");
-  const forces = panel.querySelector("#ideology-forces");
+  renderDistribution(panel, ideologies.map(({ ideology, share }) => ({ id: ideology, share })), IDEOLOGY_STYLES, "ideology");
+}
+
+export function renderDistribution(panel, entries, styles, prefix) {
+  const balance = panel.querySelector(`#${prefix}-balance`);
+  const forces = panel.querySelector(`#${prefix}-forces`);
   balance.replaceChildren();
   forces.replaceChildren();
 
-  for (const { ideology, share } of ideologies) {
-    const style = IDEOLOGY_STYLES[ideology] ?? { labelKey: "ideology.unknown", color: "#acb7c0" };
+  for (const { id, share } of entries) {
+    const style = styles[id] ?? { labelKey: "ideology.unknown", color: "#acb7c0" };
     const segment = document.createElement("div");
     segment.className = "ideology-segment";
     segment.style.setProperty("--ideology-color", style.color);

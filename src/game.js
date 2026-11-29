@@ -20,7 +20,8 @@ export class Game {
 
   async start() {
     this.map = new ProvinceMapView(document.querySelector("#map"));
-    const { image, cities } = await loadGameAssets();
+    const { image, cities, elections } = await loadGameAssets();
+    this.elections = elections;
     this.map.setMap(prepareMap(image, cities));
     this.resize();
     this.bindEvents();

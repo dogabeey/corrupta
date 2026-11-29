@@ -1,6 +1,9 @@
 import { i18n } from "../localization/localization.js";
 import { renderIdeologyDistribution } from "./ideology-distribution.js";
 import { calculateCityStatistics } from "../game-data.js";
+import { renderPartyDistribution } from "./party-distribution.js";
+import { ELECTORAL_PARTY_STYLES } from "../elections/electoral-parties.js";
+import { DistributionTabs } from "./distribution-tabs.js";
 
 export class ProvincePanel {
   constructor(panel) {
@@ -8,6 +11,7 @@ export class ProvincePanel {
     this.panelOpen = false;
     this.panelProgress = 0;
     this.panelScale = 1;
+    this.distributionTabs = new DistributionTabs(panel.querySelector("#distribution-section"));
   }
 
   get isOpen() {
@@ -50,6 +54,11 @@ export class ProvincePanel {
     );
     this.renderMetrics(statistics);
     renderIdeologyDistribution(this.panel, statistics.ideologies);
+    renderPartyDistribution(this.panel, city.citizenGroups);
+    const municipality = this.panel.querySelector("#municipality-party");
+    const style = ELECTORAL_PARTY_STYLES[city.municipalityPartyId];
+    municipality.textContent = style ? i18n.t(style.labelKey) : i18n.t("ideology.unknown");
+    municipality.style.setProperty("--party-color", style?.color ?? "#9fa9b8");
   }
 
   renderMetrics(statistics) {
