@@ -1,4 +1,9 @@
 export default {
+  "advisor.type.legalCounsel": "Legal Counsel",
+  "advisor.type.prDirector": "Public Relations Director",
+  "advisor.type.chiefOfStaff": "Chief of Staff",
+  "advisor.type.financeChairman": "Finance Chairman",
+  "advisor.type.oppositionResearcher": "Opposition Researcher",
   "mapMode.menu": "Map modes",
   "mapMode.province": "Province View",
   "mapMode.party": "Party View",

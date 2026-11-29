@@ -1,4 +1,9 @@
 export default {
+  "advisor.type.legalCounsel": "Hukuk Danışmanı",
+  "advisor.type.prDirector": "Halkla İlişkiler Direktörü",
+  "advisor.type.chiefOfStaff": "Özel Kalem Müdürü",
+  "advisor.type.financeChairman": "Mali İşler Başkanı",
+  "advisor.type.oppositionResearcher": "Muhalefet Araştırmacısı",
   "mapMode.menu": "Harita modları",
   "mapMode.province": "İl Görünümü",
   "mapMode.party": "Parti Görünümü",

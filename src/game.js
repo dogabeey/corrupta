@@ -7,10 +7,12 @@ import { ProvincePanel } from "./ui/province-panel.js";
 import { toggleFullscreen } from "./ui/fullscreen.js";
 import { createPoliticalParties } from "./politics/party-definitions.js";
 import { MapModeMenu } from "./ui/map-mode-menu.js";
+import { createAdvisorSystem } from "./advisors/create-advisor-system.js";
 
 export class Game {
   constructor() {
     this.parties = createPoliticalParties();
+    this.advisors = createAdvisorSystem();
     this.app = document.querySelector("#app");
     this.errorElement = document.querySelector("#load-error");
     this.panel = new ProvincePanel(document.querySelector("#province-panel"));

@@ -43,6 +43,10 @@ The production game files are written to `dist/`. Serve that directory through a
 - `src/simulation/apportion.js`: exact integer largest-remainder allocation shared by ideology and election systems.
 - `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
 
+## Advisors
+
+`Game.advisors` initializes the migrated Unity advisor simulation without adding an interface. It provides the 20-candidate pool, five advisor role definitions, person/player state, personal hiring costs, per-person assignments, scoped and timed bonus effects, explicit turns, simulation events, and complete JSON snapshots. See [Advisor system migration](docs/advisor-system-migration.md) for the historical source, preserved behavior, completed lifecycle links, API examples, and boundaries.
+
 ## Political parties
 
 `PoliticalParty` in `src/politics/political-party.js` models party identity, localized name and abbreviation keys, color, ideology IDs, founders, founding date, headquarters province, membership, parliamentary seats, status, currency, treasury, and chairperson terms. People are referenced by stable person IDs. `currentChairpersonId` and `formerChairpersonIds` are derived from dated leadership terms; appointments close the current term and preserve the history. Explicit term endings allow leadership vacancies. All dates use simulation calendar dates (`YYYY-MM-DD`), independent of the machine clock.
