@@ -13,6 +13,15 @@ npm run dev
 
 Open the local URL printed by Vite (by default <http://127.0.0.1:5173>). The VS Code **Corrupta (Web)** launch profile starts the development server and opens Chrome.
 
+If `npm run dev` reports that `vite` is not recognized, restore the project dependencies from the repository root, including development tools:
+
+```sh
+npm ci --include=dev
+npm run dev
+```
+
+Vite is installed locally in `node_modules`; a global installation is unnecessary. Repeat the dependency installation after cloning the project or removing `node_modules`.
+
 ```sh
 npm test
 npm run build
