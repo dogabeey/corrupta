@@ -330,6 +330,55 @@ button {
   transform: translate(-50%, -50%);
 }
 
+.map-modes {
+  --panel-width: 0px;
+  position: fixed;
+  z-index: 4;
+  right: clamp(12px, calc(16px + var(--panel-width)), max(12px, calc(100vw - 304px)));
+  bottom: 16px;
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid #3d4c58;
+  background: #1c252ef2;
+  box-shadow: 0 4px 20px #0005;
+}
+
+.map-mode-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.map-mode-button img { width: 22px; height: 22px; opacity: 0.7; pointer-events: none; }
+.map-mode-button:hover { background: #2d3b46; }
+.map-mode-button[aria-pressed="true"] { border-color: #69dac0; background: #24443f; }
+.map-mode-button[aria-pressed="true"] img,
+.map-mode-button:hover img { opacity: 1; }
+.map-mode-button:focus-visible { outline: 2px solid #69dac0; outline-offset: 2px; }
+.map-mode-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  width: max-content;
+  padding: 7px 10px;
+  border: 1px solid #3d4c58;
+  background: #1c252e;
+  color: #e7efef;
+  font-size: 12px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.map-mode-button:hover .map-mode-tooltip,
+.map-mode-button:focus-visible .map-mode-tooltip { visibility: visible; }
+.map-mode-button:first-child .map-mode-tooltip { right: auto; left: 0; }
+
 @media (max-width: 600px) {
   .province-panel {
     border-left-width: 2px;

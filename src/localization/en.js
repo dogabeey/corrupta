@@ -1,4 +1,11 @@
 export default {
+  "mapMode.menu": "Map modes",
+  "mapMode.province": "Province View",
+  "mapMode.party": "Party View",
+  "mapMode.ideology": "Ideology View",
+  "mapMode.wealth": "Wealth View",
+  "mapMode.education": "Education View",
+  "mapMode.happiness": "Happiness View",
   "province.municipality": "Municipality",
   "province.distributions": "Political distribution",
   "province.ideologyTab": "Ideologies",

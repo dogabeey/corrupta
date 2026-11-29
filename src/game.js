@@ -6,6 +6,7 @@ import { MapNavigation } from "./map/map-navigation.js";
 import { ProvincePanel } from "./ui/province-panel.js";
 import { toggleFullscreen } from "./ui/fullscreen.js";
 import { createPoliticalParties } from "./politics/party-definitions.js";
+import { MapModeMenu } from "./ui/map-mode-menu.js";
 
 export class Game {
   constructor() {
@@ -23,6 +24,7 @@ export class Game {
     const { image, cities, elections } = await loadGameAssets();
     this.elections = elections;
     this.map.setMap(prepareMap(image, cities));
+    this.mapModes = new MapModeMenu(document.querySelector("#map-modes"), (mode) => this.map.setMode(mode));
     this.resize();
     this.bindEvents();
     requestAnimationFrame(this.animate);
@@ -72,6 +74,7 @@ export class Game {
     this.panel.resize(width, height);
     this.panel.update(0);
     this.map.updateLayout(this.panel.reservedWidth);
+    this.mapModes?.updateLayout(this.panel.reservedWidth);
   }
 
   animate(now) {
@@ -79,6 +82,7 @@ export class Game {
     this.lastFrameTime = now;
     this.panel.update(elapsed);
     this.map.updateLayout(this.panel.reservedWidth);
+    this.mapModes?.updateLayout(this.panel.reservedWidth);
     this.navigation.update(elapsed);
     this.map.render();
     requestAnimationFrame(this.animate);

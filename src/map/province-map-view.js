@@ -1,5 +1,6 @@
 import { i18n } from "../localization/localization.js";
 import { MapViewport } from "./map-viewport.js";
+import { provinceModeColors, colorMapPixels } from "./map-modes.js";
 import * as THREE from "three";
 
 export class ProvinceMapView {
@@ -29,6 +30,21 @@ export class ProvinceMapView {
     this.mapWidth = width;
     this.mapHeight = height;
     this.buildProvinceMap(mapCanvas, labelCanvas);
+    this.mapCanvas = mapCanvas;
+    this.activeMode = "province";
+    this.displayColors = new Map([...citiesByColor.keys()].map((color) => [color, color]));
+  }
+
+  setMode(mode) {
+    const colors = provinceModeColors([...this.citiesByColor.values()], mode);
+    const context = this.mapCanvas.getContext("2d");
+    const pixels = context.createImageData(this.mapWidth, this.mapHeight);
+    pixels.data.set(colorMapPixels(this.colorByPixel, colors));
+    context.putImageData(pixels, 0, 0);
+    this.mapTexture.needsUpdate = true;
+    this.displayColors = colors;
+    this.activeMode = mode;
+    if (this.selectedCity) this.updateHighlight(this.selectedCity);
   }
 
   resize(width, height) {
@@ -47,6 +63,7 @@ export class ProvinceMapView {
 
   buildProvinceMap(mapCanvas, labelCanvas) {
     const mapTexture = new THREE.CanvasTexture(mapCanvas);
+    this.mapTexture = mapTexture;
     mapTexture.colorSpace = THREE.SRGBColorSpace;
     mapTexture.minFilter = THREE.LinearFilter;
     mapTexture.magFilter = THREE.LinearFilter;
@@ -100,10 +117,12 @@ export class ProvinceMapView {
   }
 
   updateHighlight(city) {
+    this.selectedCity = city;
     const imageData = this.highlightContext.createImageData(this.mapWidth, this.mapHeight);
-    const inverseRed = 255 - ((city.colorKey >> 16) & 0xff);
-    const inverseGreen = 255 - ((city.colorKey >> 8) & 0xff);
-    const inverseBlue = 255 - (city.colorKey & 0xff);
+    const displayColor = this.displayColors?.get(city.colorKey) ?? city.colorKey;
+    const inverseRed = 255 - ((displayColor >> 16) & 0xff);
+    const inverseGreen = 255 - ((displayColor >> 8) & 0xff);
+    const inverseBlue = 255 - (displayColor & 0xff);
 
     for (let y = 0; y < this.mapHeight; y++) {
       for (let x = 0; x < this.mapWidth; x++) {

@@ -1,4 +1,11 @@
 export default {
+  "mapMode.menu": "Harita modları",
+  "mapMode.province": "İl Görünümü",
+  "mapMode.party": "Parti Görünümü",
+  "mapMode.ideology": "İdeoloji Görünümü",
+  "mapMode.wealth": "Zenginlik Görünümü",
+  "mapMode.education": "Eğitim Görünümü",
+  "mapMode.happiness": "Mutluluk Görünümü",
   "province.municipality": "Belediye",
   "province.distributions": "Siyasi dağılım",
   "province.ideologyTab": "İdeolojiler",
