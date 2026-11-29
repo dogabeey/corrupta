@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { PoliticalParty } from "./political-party.js";
 import { createPoliticalParties, PLAYABLE_PARTY_IDS } from "./party-definitions.js";
-import { generateCitizenGroups, PARTY_IDEOLOGIES } from "../game-data.js";
+import { generateCitizenGroups } from "../game-data.js";
+import { ELECTORAL_IDEOLOGY_PROFILES } from "./electoral-ideology-profiles.js";
 import { catalogs } from "../localization/localization.js";
 
 const definition = {
@@ -84,7 +85,7 @@ test("citizen groups reference initialized parties and both languages cover thei
       assert.ok(Object.hasOwn(catalog, party.abbreviationKey));
     }
   }
-  const votes = Object.fromEntries(Object.keys(PARTY_IDEOLOGIES).map((id) => [id, 1]));
+  const votes = Object.fromEntries(Object.keys(ELECTORAL_IDEOLOGY_PROFILES).map((id) => [id, 1]));
   for (const value of [0.25, 0.75]) {
     const groups = generateCitizenGroups(1000, votes, () => value);
     assert.ok(groups.every((group) => parties.has(group.party)));

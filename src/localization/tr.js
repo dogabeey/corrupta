@@ -28,6 +28,7 @@ export default {
   "ideology.Republicanism": "Cumhuriyetçilik",
   "ideology.Nationalism": "Milliyetçilik",
   "ideology.Socialism": "Sosyalizm",
+  "ideology.Autonomism": "Özerklikçilik",
   "ideology.Religionism": "Dincilik",
   "ideology.Centrism": "Merkezcilik",
   "ideology.Anarchy": "Anarşizm",

@@ -28,6 +28,7 @@ export default {
   "ideology.Republicanism": "Republicanism",
   "ideology.Nationalism": "Nationalism",
   "ideology.Socialism": "Socialism",
+  "ideology.Autonomism": "Autonomism",
   "ideology.Religionism": "Religionism",
   "ideology.Centrism": "Centrism",
   "ideology.Anarchy": "Anarchism",

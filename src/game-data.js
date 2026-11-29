@@ -1,16 +1,5 @@
 import { PLAYABLE_PARTY_IDS } from "./politics/party-definitions.js";
-
-export const PARTY_IDEOLOGIES = Object.freeze({
-  AKP: "Conservationism",
-  CHP: "Republicanism",
-  MHP: "Nationalism",
-  IYI: "Nationalism",
-  YSP: "Socialism",
-  YRP: "Religionism",
-  ZAFER: "Nationalism",
-  TIP: "Socialism",
-  OTHER: "Centrism",
-});
+import { ELECTORAL_IDEOLOGY_PROFILES } from "./politics/electoral-ideology-profiles.js";
 
 export const OCCUPATION_KEYS = Object.freeze([
   "occupation.academician",
@@ -43,6 +32,7 @@ export const IDEOLOGY_STYLES = Object.freeze({
   Republicanism: { labelKey: "ideology.Republicanism", color: "#eb6570" },
   Nationalism: { labelKey: "ideology.Nationalism", color: "#63a5eb" },
   Socialism: { labelKey: "ideology.Socialism", color: "#b080e0" },
+  Autonomism: { labelKey: "ideology.Autonomism", color: "#49b9a6" },
   Religionism: { labelKey: "ideology.Religionism", color: "#6cc38f" },
   Centrism: { labelKey: "ideology.Centrism", color: "#decf79" },
   Anarchy: { labelKey: "ideology.Anarchy", color: "#9fa9b8" },
@@ -63,12 +53,12 @@ export function generateCitizenGroups(population, partyVotes, random = Math.rand
     throw new TypeError("Party vote totals are required.");
   }
 
-  const parties = Object.keys(PARTY_IDEOLOGIES);
+  const parties = Object.keys(ELECTORAL_IDEOLOGY_PROFILES);
   const voteKeys = Object.keys(partyVotes);
   if (
     voteKeys.length !== parties.length ||
     parties.some((party) => !Object.hasOwn(partyVotes, party)) ||
-    voteKeys.some((party) => !Object.hasOwn(PARTY_IDEOLOGIES, party)) ||
+    voteKeys.some((party) => !Object.hasOwn(ELECTORAL_IDEOLOGY_PROFILES, party)) ||
     voteKeys.some((party) => !Number.isSafeInteger(partyVotes[party]) || partyVotes[party] < 0)
   ) {
     throw new TypeError("Expected all nine nonnegative party vote totals.");
@@ -76,8 +66,9 @@ export function generateCitizenGroups(population, partyVotes, random = Math.rand
 
   const votesByIdeology = new Map();
   for (const [party, votes] of Object.entries(partyVotes)) {
-    const ideology = PARTY_IDEOLOGIES[party];
-    votesByIdeology.set(ideology, (votesByIdeology.get(ideology) ?? 0) + votes);
+    for (const [ideology, weight] of Object.entries(ELECTORAL_IDEOLOGY_PROFILES[party])) {
+      votesByIdeology.set(ideology, (votesByIdeology.get(ideology) ?? 0) + votes * weight);
+    }
   }
   const ideologyVotes = [...votesByIdeology]
     .map(([ideology, votes]) => ({ ideology, votes }))
@@ -87,11 +78,18 @@ export function generateCitizenGroups(population, partyVotes, random = Math.rand
     throw new TypeError("Party votes must have a positive total.");
   }
 
-  const sizes = ideologyVotes.map(({ votes }) => Math.floor((population * votes) / totalVotes));
-  let remaining = population - sizes.reduce((sum, size) => sum + size, 0);
+  // Integer arithmetic keeps largest remainders exact for populous provinces.
+  const numerators = ideologyVotes.map(({ votes }) => BigInt(population) * BigInt(votes));
+  const denominator = BigInt(totalVotes);
+  const sizes = numerators.map((numerator) => Number(numerator / denominator));
+  const remaining = population - sizes.reduce((sum, size) => sum + size, 0);
   const remainders = ideologyVotes
-    .map(({ votes }, index) => ({ index, remainder: (population * votes) % totalVotes }))
-    .sort((left, right) => right.remainder - left.remainder || left.index - right.index);
+    .map((_, index) => ({ index, remainder: numerators[index] % denominator }))
+    .sort((left, right) =>
+      left.remainder === right.remainder
+        ? left.index - right.index
+        : left.remainder > right.remainder ? -1 : 1,
+    );
   for (const entry of remainders.slice(0, remaining)) {
     sizes[entry.index]++;
   }
