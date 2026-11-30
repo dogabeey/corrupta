@@ -1,4 +1,13 @@
 export default {
+  "save.save": "Save game",
+  "save.load": "Load game",
+  "save.savePending": "Saving…",
+  "save.loadPending": "Loading…",
+  "save.saveSuccess": "Game saved",
+  "save.loadSuccess": "Game loaded",
+  "save.empty": "No saved game",
+  "save.saveFailed": "Could not save game",
+  "save.loadFailed": "Could not load game",
   "player.stats": "Personal stats",
   "player.cash": "Cash",
   "advisor.heading": "Advisors",

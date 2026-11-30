@@ -43,6 +43,14 @@ The production game files are written to `dist/`. Serve that directory through a
 - `src/simulation/apportion.js`: exact integer largest-remainder allocation shared by ideology and election systems.
 - `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
 
+## Saved games
+
+Use the disk icon above the bottom-left advisor button to **Save game**, and the folder icon above it to **Load game**. Saving replaces one manual slot; loading restores that slot. The slot survives page reloads and browser restarts in the same browser profile and game origin. Clearing the game's browser data removes the slot. Starting the game creates a new session until the player explicitly loads a save.
+
+Saves preserve citizen groups and their attributes/votes, municipalities, party finances and leadership, personal funds, the generated advisor pool and assignments, effects, AP and turn state. They also preserve the map mode, zoom/position, selected province, active side panel, and selected tabs. Language remains a separate preference. Static map assets and election source data are scenario assets; the derived latest-election database is rebuilt from restored groups.
+
+`src/saves/game-save.js` captures and validates versioned snapshots independently of browser APIs. Unknown schema/scenario versions, malformed values, and invalid references are rejected before replacing live state. `save-repository.js` uses an atomic IndexedDB transaction for the manual slot. Storage failures keep the last successful save and are reported beside the controls. Rendering resources, event handlers, and DOM nodes are rebuilt rather than serialized.
+
 ## Advisors
 
 The top HUD displays personal cash. The bottom-left advisor icon toggles **Advisors**, using the same position and size as **Province Politics**. Opening either panel closes the other. Panel buttons share a vertical stack: append future buttons after the advisor button to place them above it. **Current Advisors** has one slot for each of the five roles, a question-mark PNG portrait, the assigned name, and an empty action area. **Advisor Pool** starts with 20–30 randomly generated candidates, covering every role, with a monthly salary quote, upfront cost, and **Hire** button. Hiring deducts only the upfront fee, fills that role's slot, removes the candidate from availability, and immediately updates cash. Other candidates for an occupied role cannot be hired; unaffordable candidates are disabled. The panel supports keyboard tabs, Escape, and focus return. All copy and money formatting follow English/Turkish selection. Salaries are contract quotes; automatic recurring payroll is not enabled.

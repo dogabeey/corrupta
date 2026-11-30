@@ -22,7 +22,6 @@ export class AdvisorPanel extends SidePanel {
   constructor(panel, openButton, system, onToggle) {
     super(panel);
     this.openButton = openButton;
-    this.system = system;
     this.tabs = new DistributionTabs(panel);
     this.slots = panel.querySelector("#advisor-slots");
     this.poolBody = panel.querySelector("#advisor-candidates");
@@ -33,12 +32,18 @@ export class AdvisorPanel extends SidePanel {
       const button = event.target.closest("button[data-advisor-id]");
       if (!button || button.disabled) return;
       const id = button.dataset.advisorId;
-      if (system.hireStatus(id) !== "available") { this.refresh(); return; }
-      system.hire(id);
+      if (this.system.hireStatus(id) !== "available") { this.refresh(); return; }
+      this.system.hire(id);
       panel.querySelector("#advisor-pool-tab").focus();
     });
-    this.unsubscribe = system.events.subscribe("advisors.changed", () => this.refresh());
+    this.setSystem(system);
     this.unsubscribeLanguage = i18n.subscribe(() => this.refresh());
+  }
+
+  setSystem(system) {
+    this.unsubscribe?.();
+    this.system = system;
+    this.unsubscribe = system.events.subscribe("advisors.changed", () => this.refresh());
     this.refresh();
   }
 

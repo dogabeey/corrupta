@@ -1,3 +1,6 @@
+import { captureGame, restoreGame } from "./saves/game-save.js";
+import { SaveRepository } from "./saves/save-repository.js";
+import { SaveControls } from "./ui/save-controls.js";
 import { i18n } from "./localization/localization.js";
 import { loadGameAssets } from "./assets/load-game-assets.js";
 import { prepareMap } from "./map/prepare-map.js";
@@ -30,11 +33,52 @@ export class Game {
     this.map = new ProvinceMapView(document.querySelector("#map"));
     const { image, cities, elections } = await loadGameAssets();
     this.elections = elections;
+    this.cities = cities;
     this.map.setMap(prepareMap(image, cities));
     this.mapModes = new MapModeMenu(document.querySelector("#map-modes"), (mode) => this.map.setMode(mode));
     this.resize();
     this.bindEvents();
+    this.saves = new SaveRepository();
+    this.saveControls = new SaveControls(document.querySelector("#save-controls"), {
+      save: () => this.saves.save(captureGame(this)),
+      load: () => this.loadSavedGame(),
+    });
     requestAnimationFrame(this.animate);
+  }
+
+  async loadSavedGame() {
+    const snapshot = await this.saves.load();
+    if (snapshot === null) return false;
+    const restored = restoreGame(snapshot, this);
+    this.navigation.cancel();
+    this.panel.setOpen(false, { immediate: true });
+    this.advisorPanel.setOpen(false, { immediate: true });
+    this.advisors = restored.advisors;
+    this.parties = restored.parties;
+    for (const province of restored.provinces) {
+      const city = this.cities.find(({ id }) => id === province.id);
+      city.citizenGroups = province.citizenGroups;
+      city.municipalityPartyId = province.municipalityPartyId;
+      this.elections.recordProvince(city.id, city.citizenGroups);
+    }
+    this.playerHud.setSystem(this.advisors);
+    this.advisorPanel.setSystem(this.advisors);
+    const { view } = restored;
+    this.panel.distributionTabs.select(view.provinceTab);
+    this.advisorPanel.tabs.select(view.advisorTab);
+    this.map.setMode(view.mapMode);
+    this.mapModes.selectedMode = view.mapMode;
+    this.mapModes.refresh();
+    const city = this.cities.find(({ id }) => id === view.selectedProvinceId) ?? null;
+    this.panel.city = city;
+    if (city) this.panel.showCity(city);
+    this.map.updateHighlight(city);
+    this.panel.setOpen(view.panel === "province", { immediate: true });
+    this.advisorPanel.setOpen(view.panel === "advisors", { immediate: true });
+    Object.assign(this.map.viewport, { zoom: view.zoom, centerX: view.centerX, centerY: view.centerY });
+    this.resize();
+    this.refreshLanguage();
+    return true;
   }
 
   bindEvents() {

@@ -10,3 +10,6 @@
 .advisor-toggle img { width: 26px; height: 26px; }
 .advisor-toggle:hover, .advisor-toggle[aria-expanded="true"] { border-color: #89b8aa; background: #314a49; }
 .advisor-toggle:focus-visible { outline: 2px solid #69dac0; outline-offset: 3px; }
+.save-controls { position: relative; display: flex; flex-direction: column-reverse; gap: 10px; }
+.save-controls button:disabled { opacity: .45; cursor: wait; }
+.save-status { position: absolute; left: 58px; bottom: 4px; width: max-content; max-width: min(240px, calc(100vw - 100px)); padding: 8px 12px; border-left: 2px solid #69dac0; background: #1c252ef2; color: #d3e2dd; font-size: 12px; pointer-events: none; }

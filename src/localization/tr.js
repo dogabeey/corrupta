@@ -1,4 +1,13 @@
 export default {
+  "save.save": "Oyunu kaydet",
+  "save.load": "Oyunu yükle",
+  "save.savePending": "Kaydediliyor…",
+  "save.loadPending": "Yükleniyor…",
+  "save.saveSuccess": "Oyun kaydedildi",
+  "save.loadSuccess": "Oyun yüklendi",
+  "save.empty": "Kayıtlı oyun yok",
+  "save.saveFailed": "Oyun kaydedilemedi",
+  "save.loadFailed": "Oyun yüklenemedi",
   "player.stats": "Kişisel özellikler",
   "player.cash": "Nakit",
   "advisor.heading": "Danışmanlar",

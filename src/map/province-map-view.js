@@ -118,6 +118,11 @@ export class ProvinceMapView {
 
   updateHighlight(city) {
     this.selectedCity = city;
+    if (!city) {
+      this.highlightContext.clearRect(0, 0, this.mapWidth, this.mapHeight);
+      this.highlightTexture.needsUpdate = true;
+      return;
+    }
     const imageData = this.highlightContext.createImageData(this.mapWidth, this.mapHeight);
     const displayColor = this.displayColors?.get(city.colorKey) ?? city.colorKey;
     const inverseRed = 255 - ((displayColor >> 16) & 0xff);

@@ -68,6 +68,6 @@ const restored = AdvisorSystem.fromJSON(snapshot);
 restored.dismiss(candidate.id);
 ```
 
-`toJSON()` saves the complete pool, ID counter, people, personal funds, player AP, assignments, bonus pool, timed effects, turn, base advisor cost, and base advisor salary. Restoring validates the schema and all owner/advisor/player references and does not retain mutable references into the input snapshot. Save storage and save/load controls can be added later; the subsystem does not write to browser storage or convert Unity save files automatically.
+`toJSON()` saves the complete pool, ID counter, people, personal funds, player AP, assignments, bonus pool, timed effects, turn, base advisor cost, and base advisor salary. Restoring validates the schema and all owner/advisor/player references and does not retain mutable references into the input snapshot. Game-wide save/load controls now persist these snapshots through `src/saves/`; the advisor subsystem itself does not access browser storage or convert Unity save files automatically.
 
 Focused tests cover default generation, random bounds, duplicate-name identity, whole-unit prices, scoped bonus stacking, personal funds, command failure atomicity, event isolation, assignment ownership, timed expiry, save/load round trips, malformed saves, and action metadata.
