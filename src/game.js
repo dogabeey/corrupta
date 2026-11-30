@@ -99,7 +99,6 @@ export class Game {
     this.advisorPanel.update(0);
     this.map.updateLayout(this.reservedPanelWidth);
     this.mapModes?.updateLayout(this.reservedPanelWidth);
-    this.advisorPanel.updateToggleLayout(this.reservedPanelWidth, this.app.clientWidth);
   }
 
   animate(now) {
@@ -109,7 +108,6 @@ export class Game {
     this.advisorPanel.update(elapsed);
     this.map.updateLayout(this.reservedPanelWidth);
     this.mapModes?.updateLayout(this.reservedPanelWidth);
-    this.advisorPanel.updateToggleLayout(this.reservedPanelWidth, this.app.clientWidth);
     this.navigation.update(elapsed);
     this.map.render();
     requestAnimationFrame(this.animate);

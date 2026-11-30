@@ -52,11 +52,6 @@ export class AdvisorPanel extends SidePanel {
     } else if (hadFocus) this.openButton.focus();
   }
 
-  updateToggleLayout(reservedWidth, width) {
-    this.openButton.style.left = `${width / 2}px`;
-    this.openButton.style.bottom = width / 2 - reservedWidth < 340 ? "80px" : "16px";
-  }
-
   refresh() {
     this.renderCurrent();
     this.renderPool();
