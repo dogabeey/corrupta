@@ -1,4 +1,6 @@
 export default {
+  "pause.title": "Paused",
+  "pause.mainMenu": "Main Menu",
   "country.turkey": "Türkiye",
   "person.title.President": "President of {country}",
   "person.title.VicePresident": "Vice President of {country}",

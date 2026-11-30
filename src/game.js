@@ -3,7 +3,7 @@ import { createNewSession, applyGameSession } from "./game-session.js";
 import { MainMenu } from "./ui/main-menu.js";
 import { captureGame, restoreGame } from "./saves/game-save.js";
 import { SaveRepository } from "./saves/save-repository.js";
-import { SaveControls } from "./ui/save-controls.js";
+import { PauseMenu } from "./ui/pause-menu.js";
 import { i18n } from "./localization/localization.js";
 import { loadGameAssets } from "./assets/load-game-assets.js";
 import { prepareMap } from "./map/prepare-map.js";
@@ -45,17 +45,18 @@ export class Game {
     this.resize();
     this.bindEvents();
     this.saves = new SaveRepository();
-    this.saveControls = new SaveControls(document.querySelector("#save-controls"), {
-      save: () => this.saves.save(captureGame(this)),
-      load: () => this.loadSavedGame(),
-    });
     this.menu = new MainMenu(document.querySelector("#main-menu"), document.querySelector("#game-world"), {
       newGame: () => this.newGame(), loadGame: () => this.loadSavedGame(),
       hasSession: () => this.sessionActive,
       hasSave: async () => (await this.saves.load()) !== null,
       cancelInput: () => this.navigation.cancel(),
     });
-    document.querySelector("#open-main-menu").addEventListener("click", () => void this.menu.open());
+    this.pauseMenu = new PauseMenu(document.querySelector("#pause-menu"), document.querySelector("#game-world"), {
+      save: () => this.saves.save(captureGame(this)), load: () => this.loadSavedGame(),
+      mainMenu: () => this.menu.open(), cancelInput: () => this.navigation.cancel(),
+    });
+    this.saveControls = this.pauseMenu.controls;
+    document.querySelector("#open-pause-menu").addEventListener("click", () => this.pauseMenu.open());
     void this.menu.open();
     requestAnimationFrame(this.animate);
   }
@@ -90,13 +91,13 @@ export class Game {
         void toggleFullscreen(this.errorElement);
         return;
       }
-      if (this.menu?.isOpen) return;
+      if (this.menu?.isOpen || this.pauseMenu?.isOpen) return;
       if (event.key === "Escape") {
         event.preventDefault();
         if (this.advisorPanel?.isOpen || this.panel.isOpen) {
           this.advisorPanel?.setOpen(false);
           this.panel.setOpen(false);
-        } else void this.menu?.open();
+        } else this.pauseMenu?.open();
         return;
       }
       if (event.key.toLowerCase() === "x" && this.panel.isOpen) {
@@ -155,7 +156,7 @@ export class Game {
     this.advisorPanel.update(elapsed);
     this.map.updateLayout(this.reservedPanelWidth);
     this.mapModes?.updateLayout(this.reservedPanelWidth);
-    if (!this.menu?.isOpen) this.navigation.update(elapsed);
+    if (!this.menu?.isOpen && !this.pauseMenu?.isOpen) this.navigation.update(elapsed);
     this.map.render();
     requestAnimationFrame(this.animate);
   }

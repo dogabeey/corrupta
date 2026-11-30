@@ -1,7 +1,7 @@
 import { i18n } from "../localization/localization.js";
 
 export class SaveControls {
-  constructor(element, { save, load }) {
+  constructor(element, { save, load, onBusyChange = () => {} }) {
     this.element = element;
     this.buttons = [...element.querySelectorAll("[data-save-action]")];
     this.status = element.querySelector("#save-status");
@@ -10,6 +10,7 @@ export class SaveControls {
       button.addEventListener("click", async () => {
         if (this.busy) return;
         this.busy = true;
+        onBusyChange(true);
         this.buttons.forEach((entry) => { entry.disabled = true; });
         const action = button.dataset.saveAction;
         this.statusKey = `save.${action}Pending`;
@@ -21,6 +22,7 @@ export class SaveControls {
           this.statusKey = `save.${action}Failed`;
         } finally {
           this.busy = false;
+          onBusyChange(false);
           this.buttons.forEach((entry) => { entry.disabled = false; });
           this.refresh();
         }

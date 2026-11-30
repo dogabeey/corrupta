@@ -1,4 +1,6 @@
 export default {
+  "pause.title": "Oyun Duraklatıldı",
+  "pause.mainMenu": "Ana Menü",
   "country.turkey": "Türkiye",
   "person.title.President": "{country} Cumhurbaşkanı",
   "person.title.VicePresident": "{country} Cumhurbaşkanı Yardımcısı",

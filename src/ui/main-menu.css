@@ -10,3 +10,8 @@
 .main-menu-open { min-width: 84px; height: 34px; padding: 0 14px; border: 1px solid #536b6b; background: #263a3d; color: #cce4dc; font-size: 12px; cursor: pointer; }
 .main-menu-open:hover { border-color: #89b8aa; background: #314a49; }
 .game-world { width: 100%; height: 100%; }
+
+.pause-menu { border-top-color: #69dac0; }
+.pause-menu h1 { color: #b9d9cd; font-size: 28px; letter-spacing: .05em; margin-bottom: 28px; }
+.pause-saves { display: flex; flex-direction: column; gap: 12px; }
+.pause-saves .menu-status { margin: 0; padding: 4px 0; }
