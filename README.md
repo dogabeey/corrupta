@@ -45,7 +45,9 @@ The production game files are written to `dist/`. Serve that directory through a
 
 ## Advisors
 
-`Game.advisors` initializes the migrated Unity advisor simulation without adding an interface. It provides the 20-candidate pool, five advisor role definitions, person/player state, personal hiring costs, per-person assignments, scoped and timed bonus effects, explicit turns, simulation events, and complete JSON snapshots. See [Advisor system migration](docs/advisor-system-migration.md) for the historical source, preserved behavior, completed lifecycle links, API examples, and boundaries.
+The top HUD displays personal cash. The bottom-center advisor icon toggles **Advisors**, using the same position and size as **Province Politics**. Opening either panel closes the other. **Current Advisors** has one slot for each of the five roles, a question-mark PNG portrait, the assigned name, and an empty action area. **Advisor Pool** starts with 20–30 randomly generated candidates, covering every role, with a monthly salary quote, upfront cost, and **Hire** button. Hiring deducts only the upfront fee, fills that role's slot, removes the candidate from availability, and immediately updates cash. Other candidates for an occupied role cannot be hired; unaffordable candidates are disabled. The panel supports keyboard tabs, Escape, and focus return. All copy and money formatting follow English/Turkish selection. Salaries are contract quotes; automatic recurring payroll is not enabled.
+
+`Game.advisors` owns the simulation independently of the interface: people/player state, personal funds, single-role assignments, scoped and timed effects, explicit turns, events, and JSON snapshots. Salary pricing has a base of 20 per month, scaled by the candidate's salary multiplier and applicable cost/salary modifiers; upfront pricing retains its base of 100. See [Advisor system migration](docs/advisor-system-migration.md) for source provenance and API details.
 
 ## Political parties
 

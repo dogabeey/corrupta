@@ -27,6 +27,9 @@ export class Localization {
     this.percentFormat = new Intl.NumberFormat(locales[code], {
       style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1,
     });
+    this.moneyFormat = new Intl.NumberFormat(locales[code], {
+      style: "currency", currency: "TRY", minimumFractionDigits: 0, maximumFractionDigits: 2,
+    });
     for (const listener of this.listeners) listener(code);
   }
 

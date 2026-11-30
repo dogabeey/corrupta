@@ -1,0 +1,34 @@
+.province-panel.advisor-window { padding: 0; display: flex; flex-direction: column; }
+.advisor-window-heading { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 16px; }
+.advisor-window h2 { margin: 0; font-size: 22px; font-weight: 600; }
+.advisor-tabs { display: flex; padding: 0 24px; gap: 16px; border-bottom: 1px solid #3a4650; }
+.advisor-tabs button { flex: 1; min-width: 0; height: 42px; padding: 0 0 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #91a1ad; cursor: pointer; text-align: left; font-size: 12px; font-weight: 600; }
+.advisor-tabs button[aria-selected="true"] { border-bottom-color: #69dac0; color: #8ae3ce; }
+.advisor-tabs button:hover { color: #e2eeea; }
+.advisor-tabs button:focus-visible, .advisor-hire:focus-visible { outline: 2px solid #69dac0; outline-offset: 3px; }
+.advisor-tab-panel { flex: 1; min-height: 0; overflow-y: auto; scrollbar-color: #4c5c65 transparent; scrollbar-width: thin; }
+#advisor-current-panel { padding: 18px 24px; }
+.advisor-slots { display: grid; gap: 10px; }
+.advisor-slot { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 8px; min-height: 98px; padding: 10px 12px; border: 1px solid #35434d; background: #1d2a33; }
+.advisor-slot.is-filled { border-color: #527769; }
+.advisor-role { grid-column: 1 / -1; margin: 0; color: #95aaaf; font-size: 10px; font-weight: 600; letter-spacing: .05em; }
+.advisor-portrait { display: block; width: 40px; height: 50px; object-fit: cover; border: 1px solid #49575d; }
+.advisor-slot-details { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.advisor-name { display: block; font-size: 15px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.advisor-slot:not(.is-filled) .advisor-name { color: #778a94; font-size: 14px; }
+.advisor-actions { min-height: 14px; }
+#advisor-pool-panel { padding: 18px 24px; }
+.advisor-candidates { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.advisor-candidate { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px 8px; padding: 12px; border: 1px solid #35434d; background: #1d2a33; }
+.advisor-identity-cell { grid-column: 1 / -1; }
+.advisor-identity { display: flex; align-items: center; gap: 12px; }
+.advisor-identity .advisor-portrait { flex-shrink: 0; }
+.advisor-identity-text { min-width: 0; }
+.advisor-pool-role { display: block; margin-top: 4px; color: #8fa3ad; font-size: 11px; line-height: 1.35; }
+.advisor-contract-value { align-self: center; color: #bac9cc; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.advisor-contract-label { display: block; margin-bottom: 4px; color: #8fa3ad; font-size: 9px; }
+.advisor-upfront { color: #dfc793; }
+.advisor-hire-cell { align-self: end; }
+.advisor-hire { width: 80px; height: 34px; padding: 0 4px; border: 1px solid #688e7c; background: #2a463b; color: #ccebdc; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.advisor-hire:hover:not(:disabled) { background: #3b5b49; border-color: #9bc6a9; }
+.advisor-hire:disabled { background: transparent; border-color: #3c4a52; color: #75858f; cursor: default; }

@@ -8,7 +8,8 @@ import { SimulationEvents } from "../simulation/simulation-events.js";
 import { requireCount } from "../simulation/validation.js";
 
 export class AdvisorSystem {
-  constructor({ people = [], player, pool = {}, assignments = [], effectPool = [], turn = 0, baseAdvisorCostMinor = 10_000 }) {
+  constructor({ people = [], player, pool = {}, assignments = [], effectPool = [], turn = 0,
+    baseAdvisorCostMinor = 10_000, baseAdvisorSalaryMinor = 2000 }) {
     this.people = new Map();
     for (const data of people) {
       const person = new Person(data);
@@ -22,6 +23,7 @@ export class AdvisorSystem {
     this.effectPool = new BonusEffectPool(effectPool);
     this.turn = requireCount(turn, "Turn");
     this.baseAdvisorCostMinor = requireCount(baseAdvisorCostMinor, "Base advisor cost");
+    this.baseAdvisorSalaryMinor = requireCount(baseAdvisorSalaryMinor, "Base advisor salary");
     this.events = new SimulationEvents();
   }
   get availableAdvisors() { return this.pool.advisors.filter((advisor) => this.roster.ownerOf(advisor.id) === null); }
@@ -50,12 +52,30 @@ export class AdvisorSystem {
   }
   hire(advisorId, personId = this.player.personId) {
     const person = this.person(personId);
-    if (!this.pool.get(advisorId) || this.roster.ownerOf(advisorId) !== null) throw new RangeError("Advisor is unavailable.");
+    const status = this.hireStatus(advisorId, personId);
+    if (status === "insufficientFunds") throw new RangeError("Insufficient personal funds.");
+    if (status !== "available") throw new RangeError("Advisor is unavailable or the role is occupied.");
     const cost = this.quote(advisorId, personId);
     person.spend(cost);
     this.roster.assign(personId, advisorId);
     this.events.emit("advisors.changed", { personId, advisorId, action: "hired", costMinor: cost });
     return this.pool.get(advisorId);
+  }
+  hireStatus(advisorId, personId = this.player.personId) {
+    const person = this.person(personId);
+    const advisor = this.pool.get(advisorId);
+    if (!advisor || this.roster.ownerOf(advisorId) !== null) return "unavailable";
+    if (this.roster.forPerson(personId).some((assigned) => assigned.typeId === advisor.typeId)) return "occupied";
+    if (person.personalMoneyMinor < this.quote(advisorId, personId)) return "insufficientFunds";
+    return "available";
+  }
+  salaryQuote(advisorId, personId = this.player.personId) {
+    const advisor = this.pool.get(advisorId);
+    if (!advisor) throw new RangeError("Unknown advisor.");
+    let salary = advisor.salaryMinor(this.baseAdvisorSalaryMinor);
+    salary = this.evaluate(personId, "AllCostReduction", salary);
+    salary = this.evaluate(personId, "AdvisorSalaryReduction", salary);
+    return requireCount(Math.ceil(Math.max(0, salary) / 100) * 100, "Advisor salary");
   }
   assign(personId, advisorId) {
     const changed = this.roster.assign(personId, advisorId);
@@ -77,7 +97,8 @@ export class AdvisorSystem {
   toJSON() {
     return { schemaVersion: 1, people: [...this.people.values()].map((person) => person.toJSON()),
       player: this.player.toJSON(), pool: this.pool.toJSON(), assignments: this.roster.toJSON(),
-      effectPool: this.effectPool.toJSON(), turn: this.turn, baseAdvisorCostMinor: this.baseAdvisorCostMinor };
+      effectPool: this.effectPool.toJSON(), turn: this.turn, baseAdvisorCostMinor: this.baseAdvisorCostMinor,
+      baseAdvisorSalaryMinor: this.baseAdvisorSalaryMinor };
   }
   static fromJSON(snapshot) {
     if (snapshot?.schemaVersion !== 1) throw new RangeError("Unknown advisor save schema.");

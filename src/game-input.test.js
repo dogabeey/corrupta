@@ -27,6 +27,7 @@ test("game input suppresses browser interactions and preserves province controls
     app,
     map: { element: map },
     panel: { isOpen: true, setOpen(open) { this.isOpen = open; } },
+    advisorPanel: { isOpen: false, setOpen(open) { this.isOpen = open; } },
     resize() {},
     selectAtPointer(event) { selected.push(event); },
   };
@@ -46,6 +47,7 @@ test("game input suppresses browser interactions and preserves province controls
   assert.deepEqual(selected, [release]);
   close.dispatchEvent(new Event("click"));
   assert.equal(game.panel.isOpen, false);
+  game.advisorPanel.isOpen = true;
   for (const key of ["Escape", "x", "X"]) {
     game.panel.isOpen = true;
     const event = new Event("keydown");
@@ -53,4 +55,26 @@ test("game input suppresses browser interactions and preserves province controls
     document.dispatchEvent(event);
     assert.equal(game.panel.isOpen, false);
   }
+});
+
+test("advisor toggle and province selection keep side panels mutually exclusive", (t) => {
+  const panel = () => ({ isOpen: true, setOpen(open, options) { this.isOpen = open; this.options = options; }, showCity(city) { this.city = city; } });
+  const city = { name: "Ankara" };
+  const game = { panel: panel(), advisorPanel: panel(), navigation: { cancel() {} }, map: { cityAtPointer: () => city, updateHighlight() {} } };
+  game.advisorPanel.isOpen = false;
+  Game.prototype.toggleAdvisors.call(game);
+  assert.equal(game.panel.isOpen, false);
+  assert.deepEqual(game.panel.options, { immediate: true });
+  assert.equal(game.advisorPanel.isOpen, true);
+  Game.prototype.toggleAdvisors.call(game);
+  assert.equal(game.advisorPanel.isOpen, false);
+  game.advisorPanel.isOpen = true;
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "document");
+  Object.defineProperty(globalThis, "document", { configurable: true, value: {} });
+  t.after(() => { if (descriptor) Object.defineProperty(globalThis, "document", descriptor); else delete globalThis.document; });
+  Game.prototype.selectAtPointer.call(game, {});
+  assert.equal(game.panel.isOpen, true);
+  assert.equal(game.panel.city, city);
+  assert.equal(game.advisorPanel.isOpen, false);
+  assert.deepEqual(game.advisorPanel.options, { immediate: true });
 });

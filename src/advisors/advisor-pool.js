@@ -46,5 +46,10 @@ export class AdvisorPool {
   generateDefault(options) {
     for (const typeId of DEFAULT_POOL_TYPES) for (let index = 0; index < 5; index++) this.generate(typeId, options);
   }
+  generateRoster(count, options) {
+    requireCount(count, "Advisor count");
+    const types = Object.keys(ADVISOR_TYPES);
+    for (let index = 0; index < count; index++) this.generate(types[index % types.length], options);
+  }
   toJSON() { return { nextId: this.#nextId, advisors: this.advisors.map((advisor) => advisor.toJSON()) }; }
 }

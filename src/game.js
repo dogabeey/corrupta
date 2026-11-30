@@ -8,6 +8,8 @@ import { toggleFullscreen } from "./ui/fullscreen.js";
 import { createPoliticalParties } from "./politics/party-definitions.js";
 import { MapModeMenu } from "./ui/map-mode-menu.js";
 import { createAdvisorSystem } from "./advisors/create-advisor-system.js";
+import { AdvisorPanel } from "./ui/advisor-panel.js";
+import { PlayerHud } from "./ui/player-hud.js";
 
 export class Game {
   constructor() {
@@ -16,6 +18,9 @@ export class Game {
     this.app = document.querySelector("#app");
     this.errorElement = document.querySelector("#load-error");
     this.panel = new ProvincePanel(document.querySelector("#province-panel"));
+    this.playerHud = new PlayerHud(document.querySelector("#player-hud"), this.advisors);
+    this.advisorPanel = new AdvisorPanel(document.querySelector("#advisor-window"),
+      document.querySelector("#open-advisors"), this.advisors, () => this.toggleAdvisors());
     this.lastFrameTime = performance.now();
     this.resize = this.resize.bind(this);
     this.animate = this.animate.bind(this);
@@ -43,6 +48,7 @@ export class Game {
     this.app.addEventListener("selectstart", (event) => event.preventDefault());
     this.app.addEventListener("dragstart", (event) => event.preventDefault());
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") this.advisorPanel?.setOpen(false);
       if ((event.key === "Escape" || event.key.toLowerCase() === "x") && this.panel.isOpen) {
         this.panel.setOpen(false);
       } else if (event.key === "F11") {
@@ -52,9 +58,23 @@ export class Game {
     });
   }
 
+  toggleAdvisors() {
+    const open = !this.advisorPanel.isOpen;
+    if (open) {
+      this.panel.setOpen(false, { immediate: true });
+      this.navigation?.cancel();
+    }
+    this.advisorPanel.setOpen(open);
+  }
+
+  get reservedPanelWidth() {
+    return Math.max(this.panel.reservedWidth, this.advisorPanel.reservedWidth);
+  }
+
   selectAtPointer(event) {
     const city = this.map.cityAtPointer(event);
     if (!city) return;
+    this.advisorPanel?.setOpen(false, { immediate: true });
     this.map.updateHighlight(city);
     this.panel.showCity(city);
     this.panel.setOpen(true);
@@ -74,17 +94,22 @@ export class Game {
     const height = Math.max(1, this.app.clientHeight);
     this.map.resize(width, height);
     this.panel.resize(width, height);
+    this.advisorPanel.resize(width, height);
     this.panel.update(0);
-    this.map.updateLayout(this.panel.reservedWidth);
-    this.mapModes?.updateLayout(this.panel.reservedWidth);
+    this.advisorPanel.update(0);
+    this.map.updateLayout(this.reservedPanelWidth);
+    this.mapModes?.updateLayout(this.reservedPanelWidth);
+    this.advisorPanel.updateToggleLayout(this.reservedPanelWidth, this.app.clientWidth);
   }
 
   animate(now) {
     const elapsed = Math.min(0.1, (now - this.lastFrameTime) / 1000);
     this.lastFrameTime = now;
     this.panel.update(elapsed);
-    this.map.updateLayout(this.panel.reservedWidth);
-    this.mapModes?.updateLayout(this.panel.reservedWidth);
+    this.advisorPanel.update(elapsed);
+    this.map.updateLayout(this.reservedPanelWidth);
+    this.mapModes?.updateLayout(this.reservedPanelWidth);
+    this.advisorPanel.updateToggleLayout(this.reservedPanelWidth, this.app.clientWidth);
     this.navigation.update(elapsed);
     this.map.render();
     requestAnimationFrame(this.animate);

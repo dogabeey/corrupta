@@ -30,6 +30,7 @@ test("language switching translates and formats values without changing game ide
   assert.equal(localization.numberFormat.format(1234567), "1.234.567");
   assert.equal(localization.decimalFormat.format(42.5), "42,5");
   assert.equal(localization.percentFormat.format(0.425), "%42,5");
+  assert.equal(localization.moneyFormat.format(1234.56), "₺1.234,56");
   const groups = generateCitizenGroups(1000, {
     AKP: 1, CHP: 1, MHP: 1, IYI: 1, YSP: 1, YRP: 1, ZAFER: 1, TIP: 1, OTHER: 1,
   }, () => 0.25);
@@ -39,6 +40,7 @@ test("language switching translates and formats values without changing game ide
   assert.equal(localization.numberFormat.format(1234567), "1,234,567");
   assert.equal(localization.decimalFormat.format(42.5), "42.5");
   assert.equal(localization.percentFormat.format(0.425), "42.5%");
+  assert.equal(localization.moneyFormat.format(1234.56), "TRY 1,234.56");
   assert.deepEqual(groups, before);
   assert.ok(groups.every((group) => Object.hasOwn(catalogs.en, group.occupationKey)));
 });

@@ -14,6 +14,27 @@
   <body>
     <main id="app">
       <div id="map" data-i18n-aria-label="map.description"></div>
+      <header id="player-hud" class="player-hud" data-i18n-aria-label="player.stats">
+        <div class="personal-cash-stat"><span class="personal-cash-label" data-i18n="player.cash"></span><output id="personal-cash" aria-live="polite"></output></div>
+
+      </header>
+      <button id="open-advisors" class="advisor-toggle" type="button" aria-controls="advisor-window" aria-expanded="false" data-i18n-aria-label="advisor.heading"><img src="/UI/advisors/advisors.svg" alt="" draggable="false" /></button>
+      <aside id="advisor-window" class="province-panel advisor-window" aria-hidden="true" aria-labelledby="advisor-heading">
+        <div class="advisor-window-heading">
+          <h2 id="advisor-heading" data-i18n="advisor.heading"></h2>
+          <button id="close-advisors" class="close-button" type="button" data-i18n="province.closeSymbol" data-i18n-aria-label="advisor.close"></button>
+        </div>
+        <div class="advisor-tabs" role="tablist" data-i18n-aria-label="advisor.heading">
+          <button id="advisor-current-tab" type="button" role="tab" aria-selected="true" aria-controls="advisor-current-panel" data-i18n="advisor.current"></button>
+          <button id="advisor-pool-tab" type="button" role="tab" aria-selected="false" aria-controls="advisor-pool-panel" tabindex="-1" data-i18n="advisor.pool"></button>
+        </div>
+        <section id="advisor-current-panel" class="advisor-tab-panel" role="tabpanel" aria-labelledby="advisor-current-tab" tabindex="0">
+          <div id="advisor-slots" class="advisor-slots"></div>
+        </section>
+        <section id="advisor-pool-panel" class="advisor-tab-panel" role="tabpanel" aria-labelledby="advisor-pool-tab" tabindex="0" hidden>
+          <ul id="advisor-candidates" class="advisor-candidates"></ul>
+        </section>
+      </aside>
       <nav id="map-modes" class="map-modes" data-i18n-aria-label="mapMode.menu"></nav>
       <aside id="province-panel" class="province-panel" data-i18n-aria-label="province.description" aria-hidden="true">
         <div class="panel-topline">

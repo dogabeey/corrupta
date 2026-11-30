@@ -4,7 +4,7 @@ import { Advisor } from "./advisor.js";
 import { AdvisorPool } from "./advisor-pool.js";
 import { AdvisorSystem } from "./advisor-system.js";
 import { createAdvisorSystem } from "./create-advisor-system.js";
-import { ADVISOR_TYPES, DEFAULT_POOL_TYPES } from "./advisor-types.js";
+import { ADVISOR_TYPES } from "./advisor-types.js";
 import { catalogs } from "../localization/localization.js";
 import { TurnAction } from "../simulation/turn-action.js";
 
@@ -15,12 +15,13 @@ const person = (id, extra = {}) => ({ id, firstName: "Test", lastName: "Person",
 const fixture = () => new AdvisorSystem({ people: [person("player"), person("other")], player: { personId: "player" },
   pool: { advisors: [advisor("a", { bonusEffects: [bonus("Management", 5)] }), advisor("b")] } });
 
-test("Unity defaults generate twenty independent advisors with stable IDs and localized types", () => {
+test("the starting pool has 20 to 30 independent advisors covering all five localized roles", () => {
   const system = createAdvisorSystem({ random: () => 0.5 });
-  assert.equal(system.availableAdvisors.length, 20);
-  assert.equal(new Set(system.pool.advisors.map((entry) => entry.id)).size, 20);
-  for (const typeId of DEFAULT_POOL_TYPES) assert.equal(system.pool.ofType(typeId).length, 5);
-  assert.equal(system.pool.ofType("LegalCounsel").length, 0);
+  assert.equal(system.availableAdvisors.length, 25);
+  assert.equal(new Set(system.pool.advisors.map((entry) => entry.id)).size, 25);
+  for (const typeId of Object.keys(ADVISOR_TYPES)) assert.equal(system.pool.ofType(typeId).length, 5);
+  assert.equal(createAdvisorSystem({ random: () => 0 }).availableAdvisors.length, 20);
+  assert.equal(createAdvisorSystem({ random: () => 0.999999 }).availableAdvisors.length, 30);
   assert.equal(system.person().personalMoneyMinor, 100_000);
   assert.equal(system.player.remainingAP, 10);
   assert.equal(system.turn, 0);
@@ -34,6 +35,33 @@ test("Unity defaults generate twenty independent advisors with stable IDs and lo
   system.assign(system.player.personId, system.pool.advisors[0].id);
   assert.equal(system.evaluate(system.player.personId, "MonthlyPopularity", 10, { occupationKey: "occupation.academician" }), 4);
   assert.equal(system.evaluate(system.player.personId, "MonthlyPopularity", 10, { occupationKey: "occupation.artist" }), 10);
+});
+
+test("each person has one slot per role and occupied-slot hiring never spends money", () => {
+  const system = fixture();
+  system.hire("a");
+  const cash = system.person().personalMoneyMinor;
+  assert.equal(system.hireStatus("b"), "occupied");
+  assert.throws(() => system.hire("b"), /occupied/);
+  assert.equal(system.person().personalMoneyMinor, cash);
+  assert.throws(() => system.assign("player", "b"), /occupied/);
+  assert.equal(system.availableAdvisors.length, 1);
+  system.dismiss("a");
+  assert.equal(system.hireStatus("b"), "available");
+  system.hire("b");
+  assert.equal(system.roster.forPerson("player")[0].id, "b");
+});
+
+test("salary quotes apply salary discounts, persist contracts and do not charge at hire", () => {
+  const system = fixture();
+  assert.equal(system.salaryQuote("a"), 2000);
+  system.person().timedEffects.add(bonus("AdvisorSalaryReduction", 50, { operation: "Multiply" }), 1);
+  assert.equal(system.salaryQuote("a"), 1000);
+  const cost = system.quote("a");
+  system.hire("a");
+  assert.equal(system.person().personalMoneyMinor, 100_000 - cost);
+  assert.equal(AdvisorSystem.fromJSON(JSON.parse(JSON.stringify(system))).salaryQuote("a"), 1000);
+  assert.equal(new Advisor(advisor("salary", { salaryMultiplier: 1.05 })).salaryMinor(), 2100);
 });
 
 test("random generation supports legal counsel, empty effect pools, duplicate names and injected randomness", () => {

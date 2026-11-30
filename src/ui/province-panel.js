@@ -4,45 +4,12 @@ import { calculateCityStatistics } from "../game-data.js";
 import { renderPartyDistribution } from "./party-distribution.js";
 import { ELECTORAL_PARTY_STYLES } from "../elections/electoral-parties.js";
 import { DistributionTabs } from "./distribution-tabs.js";
+import { SidePanel } from "./side-panel.js";
 
-export class ProvincePanel {
+export class ProvincePanel extends SidePanel {
   constructor(panel) {
-    this.panel = panel;
-    this.panelOpen = false;
-    this.panelProgress = 0;
-    this.panelScale = 1;
+    super(panel);
     this.distributionTabs = new DistributionTabs(panel.querySelector("#distribution-section"));
-  }
-
-  get isOpen() {
-    return this.panelOpen;
-  }
-
-  get reservedWidth() {
-    return 376 * this.panelScale * this.ease;
-  }
-
-  get ease() {
-    return this.panelProgress * this.panelProgress * (3 - 2 * this.panelProgress);
-  }
-
-  resize(width, height) {
-    this.panelScale = Math.min(1, Math.max(1, height - 32) / 720, width / 380);
-  }
-
-  update(elapsed) {
-    const step = elapsed / 0.22;
-    this.panelProgress = Math.max(
-      0,
-      Math.min(1, this.panelProgress + (this.panelOpen ? step : -step)),
-    );
-    this.panel.style.transform =
-      `translate3d(${(1 - this.ease) * 112}%, -50%, 0) scale(${this.panelScale})`;
-    if (this.panelOpen) {
-      this.panel.setAttribute("aria-hidden", "false");
-    } else if (this.panelProgress === 0) {
-      this.panel.setAttribute("aria-hidden", "true");
-    }
   }
 
   showCity(city) {
@@ -96,9 +63,4 @@ export class ProvincePanel {
     }
   }
 
-  setOpen(open) {
-    this.panelOpen = open;
-    this.panel.setAttribute("aria-hidden", String(!open && this.panelProgress === 0));
-    this.panel.style.pointerEvents = open ? "auto" : "none";
-  }
 }

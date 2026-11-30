@@ -18,6 +18,9 @@ export class AdvisorRoster {
     const owner = this.ownerOf(advisorId);
     if (owner === personId) return false;
     if (owner !== null) throw new RangeError("Advisor is already assigned to another person.");
+    if (this.forPerson(personId).some((advisor) => advisor.typeId === this.pool.get(advisorId).typeId)) {
+      throw new RangeError("This advisor role is already occupied.");
+    }
     this.#assignments.set(advisorId, personId);
     return true;
   }

@@ -8,6 +8,8 @@ export function createAdvisorSystem({ random = Math.random } = {}) {
     // Actual effect serialized in Unity demo.unity, not a newly invented bonus pool.
     effectPool: [{ target: "MonthlyPopularity", operation: "Multiply", value: 40, scope: 1, occupationKey: "occupation.academician" }],
   });
-  system.pool.generateDefault({ names, effects: system.effectPool.bonusEffects, random });
+  const draw = random();
+  if (!Number.isFinite(draw) || draw < 0 || draw >= 1) throw new RangeError("Random source must return [0, 1).");
+  system.pool.generateRoster(20 + Math.floor(draw * 11), { names, effects: system.effectPool.bonusEffects, random });
   return system;
 }

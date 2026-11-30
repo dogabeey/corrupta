@@ -1,6 +1,6 @@
 # Advisor system migration
 
-The advisor simulation is initialized as `Game.advisors`. It is independent of Three.js, the DOM, browser storage, and the render loop. There is no advisor interface in this change. Turns advance only through explicit simulation calls, never through elapsed render time.
+The advisor simulation is initialized as `Game.advisors`. It is independent of Three.js, the DOM, browser storage, and the render loop. The original migration was headless; the subsequent advisor interface lives separately in `src/ui/advisor-panel.js` and `player-hud.js`. Turns advance only through explicit simulation calls, never through elapsed render time.
 
 ## Historical source
 
@@ -24,7 +24,7 @@ The migration was reviewed against the last Unity revision, `52c5e4237e566d66b99
 ## Preserved data and conventions
 
 - All five role IDs are preserved: `LegalCounsel`, `PRDirector`, `ChiefOfStaff`, `FinanceChairman`, and `OppositionResearcher`. Role definitions contain English/Turkish localization keys rather than display text.
-- Startup creates five candidates for each of the last four roles, matching `AdvisorPool.Start()`. Legal counsel remains available as a definition and through explicit generation, but is not added to the default pool.
+- Unity's original startup created five candidates for each of the last four roles. That legacy helper remains as `AdvisorPool.generateDefault()`. The current UI scenario instead creates 20–30 candidates with `generateRoster()`, cycling through all five roles so legal counsel also has candidates. The count and candidate attributes use injected randomness.
 - Candidates retain generated proper names, portrait indices 0–29, cost/effect/AP multipliers in `[0.8, 1.2)`, and one randomly selected bonus when the effect pool is nonempty. Randomness is injectable; no Unity global random state is required.
 - `src/advisors/data/names.json` copies all 655 male names, 423 female names, and 510 surnames from Unity's three text assets. These are the historical lists, not newly generated names.
 - The original `demo.unity` effect pool contains one effect: `MonthlyPopularity`, `Multiply`, value `40`, occupation filter referencing the Academician asset. It is migrated as `occupation.academician`. No positive popularity buff or additional bonus library is invented.
@@ -35,7 +35,9 @@ The migration was reviewed against the last Unity revision, `52c5e4237e566d66b99
 
 ## Functional boundaries and corrections
 
-Unity's `BuyAdvisor()` only logged a message. `AdvisorSystem.hire()` now implements a complete command: validate availability, quote the price, spend personal money, assign the advisor, and notify observers. Insufficient funds or an unavailable advisor leave the state unchanged. `assign()` is a separate scenario/setup command that does not charge money. `dismiss()` returns an advisor to availability without refunding money. Multiple advisors of the same role are allowed, matching the old unrestricted roster.
+Unity's `BuyAdvisor()` only logged a message. `AdvisorSystem.hire()` now implements a complete command: validate availability, quote the price, spend personal money, assign the advisor, and notify observers. Insufficient funds, an unavailable advisor, or an occupied role leave state unchanged. `assign()` is a separate scenario/setup command that does not charge money. `dismiss()` returns an advisor to availability without refunding money. The current UI specification supersedes the old unrestricted roster: each person can have only one advisor of each role. This is enforced by the roster, hiring commands, and snapshot validation, not just by disabling buttons.
+
+`salaryQuote()` provides the monthly contract amount. The configurable base salary defaults to 2,000 minor units (20), scaled by the role and salary multipliers, then applicable `AllCostReduction` and `AdvisorSalaryReduction` effects. A candidate's salary multiplier defaults to its individual cost multiplier and is included in snapshots; older snapshots use that default. Upfront payment and salary quotes are separate. There is no automatic payroll deduction in the current turn loop.
 
 The catalog retains hired advisors for reference resolution; `availableAdvisors` excludes all assigned advisors. Every advisor has a unique ID, so duplicate generated names are harmless. One advisor cannot be assigned to multiple people. This fixes the old name-based save reference ambiguity and saves the generated pool itself rather than regenerating it on load.
 
@@ -66,6 +68,6 @@ const restored = AdvisorSystem.fromJSON(snapshot);
 restored.dismiss(candidate.id);
 ```
 
-`toJSON()` saves the complete pool, ID counter, people, personal funds, player AP, assignments, bonus pool, timed effects, turn, and base advisor cost. Restoring validates the schema and all owner/advisor/player references and does not retain mutable references into the input snapshot. Save storage and save/load controls can be added later; the subsystem does not write to browser storage or convert Unity save files automatically.
+`toJSON()` saves the complete pool, ID counter, people, personal funds, player AP, assignments, bonus pool, timed effects, turn, base advisor cost, and base advisor salary. Restoring validates the schema and all owner/advisor/player references and does not retain mutable references into the input snapshot. Save storage and save/load controls can be added later; the subsystem does not write to browser storage or convert Unity save files automatically.
 
 Focused tests cover default generation, random bounds, duplicate-name identity, whole-unit prices, scoped bonus stacking, personal funds, command failure atomicity, event isolation, assignment ownership, timed expiry, save/load round trips, malformed saves, and action metadata.
