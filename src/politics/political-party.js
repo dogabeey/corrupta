@@ -27,7 +27,7 @@ export class PoliticalParty {
     id, nameKey, abbreviationKey, color = "#acb7c0", ideologyIds = [],
     founderIds = [], foundedOn = null, chairpersonTerms = [],
     treasuryMinor = 0, currency = "TRY", memberCount = 0,
-    parliamentSeats = 0, headquartersProvinceId = null, status = "active",
+    parliamentSeats = 0, headquartersProvinceId = null, status = "active", viceChairpersonId = null, deputyIds = [],
   }) {
     this.id = requireId(id, "Party ID");
     this.nameKey = requireId(nameKey, "Party name key");
@@ -41,6 +41,9 @@ export class PoliticalParty {
     if (headquartersProvinceId !== null && (!Number.isSafeInteger(headquartersProvinceId) || headquartersProvinceId <= 0)) {
       throw new RangeError("Headquarters must reference a positive province ID.");
     }
+    if (!Array.isArray(deputyIds)) throw new TypeError("Deputy IDs must be an array.");
+    this.viceChairpersonId = viceChairpersonId === null ? null : requireId(viceChairpersonId, "Vice chairperson ID");
+    this.deputyIds = Object.freeze([...new Set(deputyIds.map((id) => requireId(id, "Deputy ID")))]);
     this.color = color;
     this.currency = currency;
     this.status = status;
@@ -115,6 +118,7 @@ export class PoliticalParty {
       treasuryMinor: this.treasuryMinor, currency: this.currency,
       memberCount: this.memberCount, parliamentSeats: this.parliamentSeats,
       headquartersProvinceId: this.headquartersProvinceId, status: this.status,
+      viceChairpersonId: this.viceChairpersonId, deputyIds: [...this.deputyIds],
     };
   }
 }

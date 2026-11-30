@@ -65,6 +65,12 @@ The top HUD displays personal cash. The bottom-left advisor icon toggles **Advis
 
 `Game.advisors` owns the simulation independently of the interface: people/player state, personal funds, single-role assignments, scoped and timed effects, explicit turns, events, and JSON snapshots. Salary pricing has a base of 20 per month, scaled by the candidate's salary multiplier and applicable cost/salary modifiers; upfront pricing retains its base of 100. See [Advisor system migration](docs/advisor-system-migration.md) for source provenance and API details.
 
+## People and political offices
+
+`Game.people` shares the advisor system's canonical person registry. It provides stable-ID and legacy-ID lookup, cached controllers, profile/stat commands, personal funds, player selection, and the existing advisor/timed-effect lifecycle. The two final Unity person assets are preserved with their source metadata. New sessions reset this state; saves restore it without duplicating person records.
+
+`Game.offices` manages dated government succession and cabinets, parliament leadership/capacity, party chairperson/vice chairperson/deputies, and province mayor/governor references. Person titles are derived from those holders with localized presentation keys. Vacant offices are valid; no current office holders are inferred. Offices and person references are included in game saves, with compatibility for earlier saves. See [Person system migration](docs/person-system-migration.md) for provenance, API examples and the boundaries of the old prototypes.
+
 ## Political parties
 
 `PoliticalParty` in `src/politics/political-party.js` models party identity, localized name and abbreviation keys, color, ideology IDs, founders, founding date, headquarters province, membership, parliamentary seats, status, currency, treasury, and chairperson terms. People are referenced by stable person IDs. `currentChairpersonId` and `formerChairpersonIds` are derived from dated leadership terms; appointments close the current term and preserve the history. Explicit term endings allow leadership vacancies. All dates use simulation calendar dates (`YYYY-MM-DD`), independent of the machine clock.

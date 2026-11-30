@@ -31,7 +31,7 @@ The migration was reviewed against the last Unity revision, `52c5e4237e566d66b99
 - Multiplication follows the actual Unity evaluator: `100` is neutral, `150` is 1.5×, and `40` is 0.4×. The old tooltip used a conflicting factor convention; this migration follows the executed code and serialized scene value. Additive values are applied before multipliers.
 - Scope flags retain their bit values: global `0`, occupation `1`, ideology `2`, province `4` (formerly City). Combined flags require every selected filter to match. Missing scoped references do not match. Filters use stable identifiers, including the existing occupation localization keys; they never compare translated strings or object identity.
 - Advisor price is the base price × role multiplier × individual multiplier × positive bonus price multipliers, rounded up to whole currency units as in Unity. Zero or negative bonus price multipliers remain unset. The original base advisor cost of 100 and starting money of 1,000 are represented as 10,000 and 100,000 minor currency units. Personal funds are independent of party treasuries.
-- The bootstrap player uses the legacy fictional character Thousand Alley Thunder, referenced as `person.player`, with the legacy 10 AP default. No government office or political party is assigned to that character.
+- The bootstrap player uses the legacy fictional character Thousand Alley Thunder, referenced as `person.player`, with the legacy 10 AP default. The later [Person migration](person-system-migration.md) also loads the other final Unity person asset and adds political office references. No government office or political party is assigned to the player by default.
 
 ## Functional boundaries and corrections
 

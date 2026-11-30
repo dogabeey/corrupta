@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "52c5e4237e566d66b99885ca61fb398e99d1d33c",
+  "sourcePaths": [
+    "Assets/Resources/ScriptableObjects/People/0 - Recep Tayyip Erdoğan.asset",
+    "Assets/Resources/ScriptableObjects/People/1 - Thousand Alley Thunder.asset"
+  ],
+  "people": [
+    {
+      "id": "person.legacy.0",
+      "legacyId": 0,
+      "firstName": "Recep Tayyip",
+      "lastName": "Erdoğan",
+      "age": 30,
+      "fame": 100,
+      "corruption": 100,
+      "ideologyId": "Religionism",
+      "baseStats": {
+        "Management": 0,
+        "Diplomacy": 0,
+        "Wisdom": 0,
+        "Speech": 0,
+        "Intrigue": 0
+      },
+      "personalMoneyMinor": 0
+    },
+    {
+      "id": "person.player",
+      "legacyId": 1,
+      "firstName": "Thousand Alley",
+      "lastName": "Thunder",
+      "age": 30,
+      "fame": 0,
+      "corruption": 0,
+      "ideologyId": null,
+      "baseStats": {
+        "Management": 0,
+        "Diplomacy": 0,
+        "Wisdom": 0,
+        "Speech": 0,
+        "Intrigue": 0
+      },
+      "personalMoneyMinor": 0
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { createPeopleSystems } from "../people/create-people-systems.js";
 import { PlayerHud } from "../ui/player-hud.js";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -112,4 +113,76 @@ test("successful loads replace references and subsequent hires update the restor
   assert.notEqual(cash.textContent, savedCash);
   await Game.prototype.loadSavedGame.call(game);
   assert.deepEqual(captureGame(game), snapshot);
+  const playerId = game.people.player.id;
+  game.offices.appointMayor(game.cities[0].id, playerId);
+  game.offices.formGovernment({ id: "before-reset", majorityPartyId: "BKP", presidentId: playerId, startedOn: "2024-01-01" });
+  game.scenarioDefinitions = game.cities;
+  game.saveControls = { statusKey: "save.saveSuccess", refresh() {} };
+  Game.prototype.newGame.call(game);
+  assert.equal(game.people.player.personalMoneyMinor, 100000);
+  assert.equal(game.people.records, game.advisors.people);
+  assert.equal(game.offices.activeGovernment, null);
+  assert.equal(game.cities[0].mayorId, null);
+  assert.equal(game.map.activeMode, "province");
+  assert.equal(game.saveControls.statusKey, null);
+});
+
+test("people, political offices and government history round-trip as one referenced world", () => {
+  const game = scenario();
+  Object.assign(game, createPeopleSystems(game.advisors, game.parties, game.cities));
+  const player = game.people.player.id;
+  const other = game.people.byLegacyId(0).id;
+  game.people.controller(player).updateProfile({ fame: 42, corruption: 8, ideologyId: "Autonomism" });
+  game.offices.appointChairperson("BKP", player, "2024-01-01");
+  game.offices.setViceChairperson("CXP", other);
+  game.offices.setDeputies("BKP", [other]);
+  game.offices.appointMayor(game.cities[0].id, player);
+  game.offices.appointGovernor(game.cities[0].id, other);
+  game.offices.setParliamentAdmin(other);
+  game.offices.formGovernment({ id: "gov.1", majorityPartyId: "BKP", presidentId: other, startedOn: "2024-01-01" });
+  game.offices.formGovernment({ id: "gov.2", majorityPartyId: "BKP", presidentId: player, vicePresidentId: other, startedOn: "2025-01-01",
+    cabinet: [{ id: "education", labelKey: "metric.education", ministerId: other, areaOfInterest: "baseEducation" }] });
+  const saved = captureGame(game);
+  const restored = restoreGame(JSON.parse(JSON.stringify(saved)), game);
+  assert.deepEqual(restored.offices, saved.offices);
+  assert.equal(restored.parties.get("CXP").viceChairpersonId, other);
+  assert.equal(restored.provinces[0].mayorId, player);
+  assert.equal(restored.provinces[0].governorId, other);
+  const loadedCities = game.cities.map((city) => ({ ...city, ...restored.provinces.find(({ id }) => id === city.id) }));
+  const loaded = createPeopleSystems(restored.advisors, restored.parties, loadedCities, restored.offices);
+  assert.equal(loaded.people.player.getTitle(loaded.offices), "President");
+  for (const corrupt of [
+    (snapshot) => { snapshot.offices.governments[1].presidentId = "missing"; },
+    (snapshot) => { snapshot.offices.governments[1].cabinet[0].ministerId = "missing"; },
+    (snapshot) => { snapshot.offices.parliament.adminId = "missing"; },
+    (snapshot) => { snapshot.offices.country.capitalProvinceId = -1; },
+    (snapshot) => { snapshot.parties[0].viceChairpersonId = "missing"; },
+    (snapshot) => { snapshot.parties[0].founderIds = ["missing"]; },
+    (snapshot) => { snapshot.parties[0].founderIds = ["missing"]; snapshot.offices.parties = new Map(); },
+    (snapshot) => { snapshot.parties[1].deputyIds = [other]; },
+    (snapshot) => { snapshot.provinces[0].mayorId = "missing"; },
+    (snapshot) => { snapshot.offices.governments[0].endedOn = null; },
+    (snapshot) => { snapshot.advisors.people[1].legacyId = snapshot.advisors.people[0].legacyId; },
+    (snapshot) => { snapshot.offices = null; },
+  ]) {
+    const invalid = structuredClone(saved);
+    corrupt(invalid);
+    assert.throws(() => restoreGame(invalid, game));
+    assert.deepEqual(captureGame(game), saved);
+  }
+});
+
+test("pre-migration saves load without office fields or legacy person IDs", () => {
+  const game = scenario();
+  const saved = captureGame(game);
+  delete saved.offices;
+  for (const province of saved.provinces) { delete province.mayorId; delete province.governorId; }
+  for (const party of saved.parties) { delete party.viceChairpersonId; delete party.deputyIds; }
+  saved.advisors.people = saved.advisors.people.filter((person) => person.id === "person.player");
+  delete saved.advisors.people[0].legacyId;
+  const restored = restoreGame(saved, game);
+  assert.equal(restored.advisors.person().fullName, "Thousand Alley Thunder");
+  assert.equal(restored.offices.parliament.adminId, null);
+  assert.deepEqual(restored.offices.governments, []);
+  assert.deepEqual(restored.parties.get("BKP").deputyIds, []);
 });

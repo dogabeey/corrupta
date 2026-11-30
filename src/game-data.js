@@ -181,6 +181,8 @@ export function initializeProvinces(definitions, random = Math.random, elections
       colorKey: color,
       citizenGroups,
       municipalityPartyId,
+      mayorId: null,
+      governorId: null,
     };
   });
 }

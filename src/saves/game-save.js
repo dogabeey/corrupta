@@ -1,3 +1,4 @@
+import { createPeopleSystems } from "../people/create-people-systems.js";
 import { AdvisorSystem } from "../advisors/advisor-system.js";
 import { PoliticalParty } from "../politics/political-party.js";
 import { IDEOLOGY_STYLES, OCCUPATION_KEYS } from "../game-data.js";
@@ -14,8 +15,9 @@ export function captureGame(game) {
     schemaVersion: 1,
     scenario: { electionId: game.elections.electionId, electionDate: game.elections.date },
     advisors: game.advisors.toJSON(),
+    offices: (game.offices ?? createPeopleSystems(game.advisors, game.parties, game.cities).offices).toJSON(),
     parties: [...game.parties.values()].map((party) => party.toJSON()),
-    provinces: game.cities.map(({ id, citizenGroups, municipalityPartyId }) => ({ id, citizenGroups, municipalityPartyId })),
+    provinces: game.cities.map(({ id, citizenGroups, municipalityPartyId, mayorId = null, governorId = null }) => ({ id, citizenGroups, municipalityPartyId, mayorId, governorId })),
     view: {
       mapMode: game.map.activeMode,
       zoom: game.map.viewport.zoom, centerX: game.map.viewport.centerX, centerY: game.map.viewport.centerY,
@@ -71,5 +73,11 @@ export function restoreGame(snapshot, { cities, parties, elections }) {
       (view.panel === "province" && view.selectedProvinceId === null) ||
       !["advisor-current-tab", "advisor-pool-tab"].includes(view.advisorTab) ||
       !["ideology-tab", "party-tab"].includes(view.provinceTab)) fail();
-  return { advisors, parties: restoredParties, provinces: data.provinces, view };
+  const provinceStates = new Map(data.provinces.map((province) => [province.id, province]));
+  const restoredCities = cities.map((city) => {
+    const province = provinceStates.get(city.id);
+    return { ...city, ...province, mayorId: province.mayorId ?? null, governorId: province.governorId ?? null };
+  });
+  const { offices } = createPeopleSystems(advisors, restoredParties, restoredCities, data.offices);
+  return { advisors, parties: restoredParties, provinces: data.provinces, view, offices: offices.toJSON() };
 }

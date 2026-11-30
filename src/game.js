@@ -1,3 +1,4 @@
+import { createPeopleSystems } from "./people/create-people-systems.js";
 import { createNewSession, applyGameSession } from "./game-session.js";
 import { MainMenu } from "./ui/main-menu.js";
 import { captureGame, restoreGame } from "./saves/game-save.js";
@@ -37,6 +38,7 @@ export class Game {
     const { image, cities, elections } = await loadGameAssets();
     this.elections = elections;
     this.cities = cities;
+    Object.assign(this, createPeopleSystems(this.advisors, this.parties, this.cities));
     this.scenarioDefinitions = cities.map(({ id, name, color, population, partyVotes }) => ({ id, name, color, population, partyVotes: structuredClone(partyVotes) }));
     this.map.setMap(prepareMap(image, cities));
     this.mapModes = new MapModeMenu(document.querySelector("#map-modes"), (mode) => this.map.setMode(mode));

@@ -11,9 +11,12 @@ export class AdvisorSystem {
   constructor({ people = [], player, pool = {}, assignments = [], effectPool = [], turn = 0,
     baseAdvisorCostMinor = 10_000, baseAdvisorSalaryMinor = 2000 }) {
     this.people = new Map();
+    const legacyIds = new Set();
     for (const data of people) {
       const person = new Person(data);
       if (this.people.has(person.id)) throw new RangeError("Duplicate person ID.");
+      if (person.legacyId !== null && legacyIds.has(person.legacyId)) throw new RangeError("Duplicate legacy person ID.");
+      if (person.legacyId !== null) legacyIds.add(person.legacyId);
       this.people.set(person.id, person);
     }
     this.player = new PlayerState(player);
@@ -25,6 +28,13 @@ export class AdvisorSystem {
     this.baseAdvisorCostMinor = requireCount(baseAdvisorCostMinor, "Base advisor cost");
     this.baseAdvisorSalaryMinor = requireCount(baseAdvisorSalaryMinor, "Base advisor salary");
     this.events = new SimulationEvents();
+  }
+  setPlayer(personId, remainingAP = 10) {
+    this.person(personId);
+    const player = new PlayerState({ personId, remainingAP });
+    this.player = player;
+    this.events.emit("people.changed", { personId, action: "player" });
+    this.events.emit("advisors.changed", { personId, action: "player" });
   }
   get availableAdvisors() { return this.pool.advisors.filter((advisor) => this.roster.ownerOf(advisor.id) === null); }
   person(personId = this.player.personId) {
