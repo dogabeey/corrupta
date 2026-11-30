@@ -1,0 +1,12 @@
+.main-menu { width: min(420px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); padding: 44px 36px; border: 1px solid #435153; border-top: 2px solid #d7bd82; background: #182229; color: #eef1ee; box-shadow: 0 24px 90px #0009; }
+.main-menu::backdrop { background: #091116ee; }
+.main-menu h1 { margin: 0 0 36px; color: #e5cd98; font-size: clamp(30px, 6vw, 40px); font-weight: 500; letter-spacing: .15em; text-align: center; }
+.main-menu-actions { display: flex; flex-direction: column; gap: 12px; }
+.main-menu-actions button { width: 100%; height: 48px; padding: 0 18px; border: 1px solid #4f6465; background: #24363a; color: #d3e6df; font-size: 14px; cursor: pointer; }
+.main-menu-actions button:hover:not(:disabled) { border-color: #9bc6a9; background: #314a49; }
+.main-menu-actions button:disabled { border-color: #303c43; color: #667980; background: #1b272e; cursor: default; }
+.main-menu-actions button:focus-visible, .main-menu-open:focus-visible { outline: 2px solid #69dac0; outline-offset: 3px; }
+.menu-status { display: block; margin-top: 20px; color: #ddc590; font-size: 12px; text-align: center; }
+.main-menu-open { min-width: 84px; height: 34px; padding: 0 14px; border: 1px solid #536b6b; background: #263a3d; color: #cce4dc; font-size: 12px; cursor: pointer; }
+.main-menu-open:hover { border-color: #89b8aa; background: #314a49; }
+.game-world { width: 100%; height: 100%; }

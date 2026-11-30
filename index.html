@@ -13,10 +13,12 @@
   </head>
   <body>
     <main id="app">
+      <div id="game-world" class="game-world" inert>
       <div id="map" data-i18n-aria-label="map.description"></div>
       <header id="player-hud" class="player-hud" data-i18n-aria-label="player.stats">
         <div class="personal-cash-stat"><span class="personal-cash-label" data-i18n="player.cash"></span><output id="personal-cash" aria-live="polite"></output></div>
 
+        <button id="open-main-menu" class="main-menu-open" type="button" data-i18n="menu.open" aria-haspopup="dialog" aria-controls="main-menu"></button>
       </header>
       <div class="game-panel-buttons">
         <button id="open-advisors" class="advisor-toggle" type="button" aria-controls="advisor-window" aria-expanded="false" data-i18n-aria-label="advisor.heading"><img src="/UI/advisors/advisors.svg" alt="" draggable="false" /></button>
@@ -73,6 +75,16 @@
         </section>
         <div class="panel-footnote" data-i18n="province.closeShortcut"></div>
       </aside>
+      </div>
+      <dialog id="main-menu" class="main-menu" aria-labelledby="menu-title">
+        <h1 id="menu-title" data-i18n="menu.title"></h1>
+        <div class="main-menu-actions">
+          <button type="button" data-menu-action="new" data-i18n="menu.new" disabled></button>
+          <button type="button" data-menu-action="load" data-i18n="menu.load" disabled></button>
+          <button type="button" data-menu-action="continue" data-i18n="menu.continue" disabled></button>
+        </div>
+        <output id="menu-status" class="menu-status" role="status" hidden></output>
+      </dialog>
       <div id="load-error" class="load-error" role="alert" hidden></div>
     </main>
     <script type="module" src="/src/main.js"></script>

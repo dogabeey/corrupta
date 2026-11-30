@@ -28,6 +28,7 @@ test("game input suppresses browser interactions and preserves province controls
     map: { element: map },
     panel: { isOpen: true, setOpen(open) { this.isOpen = open; } },
     advisorPanel: { isOpen: false, setOpen(open) { this.isOpen = open; } },
+    menu: { isOpen: false, opens: 0, open() { this.isOpen = true; this.opens++; } },
     resize() {},
     selectAtPointer(event) { selected.push(event); },
   };
@@ -55,6 +56,13 @@ test("game input suppresses browser interactions and preserves province controls
     document.dispatchEvent(event);
     assert.equal(game.panel.isOpen, false);
   }
+  const escape = () => Object.assign(new Event("keydown", { cancelable: true }), { key: "Escape" });
+  document.dispatchEvent(escape());
+  assert.equal(game.menu.opens, 1);
+  game.panel.isOpen = true;
+  document.dispatchEvent(escape());
+  assert.equal(game.menu.opens, 1);
+  assert.equal(game.panel.isOpen, true);
 });
 
 test("advisor toggle and province selection keep side panels mutually exclusive", (t) => {

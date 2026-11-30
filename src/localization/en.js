@@ -1,4 +1,10 @@
 export default {
+  "menu.title": "CORRUPTA",
+  "menu.new": "New Game",
+  "menu.load": "Load Game",
+  "menu.continue": "Continue",
+  "menu.open": "Menu",
+  "menu.newFailed": "Could not start a new game",
   "save.save": "Save game",
   "save.load": "Load game",
   "save.savePending": "Saving…",

@@ -43,9 +43,17 @@ The production game files are written to `dist/`. Serve that directory through a
 - `src/simulation/apportion.js`: exact integer largest-remainder allocation shared by ideology and election systems.
 - `src/game-data.js`: population generation, ideology definitions, and statistics calculations.
 
+## Main menu
+
+The game opens at the main menu with **New Game**, **Load Game**, and **Continue**. **New Game** regenerates the scenario and advisor pool and resets funds, parties, panels, and the map view; it leaves the manual save untouched. **Load Game** restores the manual slot. **Continue** resumes the active session, or loads the manual save when there is no active session. It is disabled when neither is available.
+
+Use **Menu** in the top HUD to return here. Escape closes an open province/advisor panel first, then opens the menu when no contextual panel is open. Escape in the menu resumes an active session. The modal menu blocks world input, cancels camera movement, and prevents overlapping menu commands. Empty or invalid saves keep the menu open and preserve the current session.
+
+`src/game-session.js` owns new-session creation and applying a session to the game. `src/ui/main-menu.js` handles presentation and menu commands separately from the simulation.
+
 ## Saved games
 
-Use the disk icon above the bottom-left advisor button to **Save game**, and the folder icon above it to **Load game**. Saving replaces one manual slot; loading restores that slot. The slot survives page reloads and browser restarts in the same browser profile and game origin. Clearing the game's browser data removes the slot. Starting the game creates a new session until the player explicitly loads a save.
+Use the disk icon above the bottom-left advisor button to **Save game**, and the folder icon above it to **Load game**. Saving replaces one manual slot; loading restores that slot. The slot survives page reloads and browser restarts in the same browser profile and game origin. Clearing the game's browser data removes the slot. The main menu lets the player start a fresh session or restore the existing slot.
 
 Saves preserve citizen groups and their attributes/votes, municipalities, party finances and leadership, personal funds, the generated advisor pool and assignments, effects, AP and turn state. They also preserve the map mode, zoom/position, selected province, active side panel, and selected tabs. Language remains a separate preference. Static map assets and election source data are scenario assets; the derived latest-election database is rebuilt from restored groups.
 

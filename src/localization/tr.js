@@ -1,4 +1,10 @@
 export default {
+  "menu.title": "CORRUPTA",
+  "menu.new": "Yeni Oyun",
+  "menu.load": "Oyun Yükle",
+  "menu.continue": "Devam Et",
+  "menu.open": "Menü",
+  "menu.newFailed": "Yeni oyun başlatılamadı",
   "save.save": "Oyunu kaydet",
   "save.load": "Oyunu yükle",
   "save.savePending": "Kaydediliyor…",

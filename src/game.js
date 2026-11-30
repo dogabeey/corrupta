@@ -1,3 +1,5 @@
+import { createNewSession, applyGameSession } from "./game-session.js";
+import { MainMenu } from "./ui/main-menu.js";
 import { captureGame, restoreGame } from "./saves/game-save.js";
 import { SaveRepository } from "./saves/save-repository.js";
 import { SaveControls } from "./ui/save-controls.js";
@@ -24,6 +26,7 @@ export class Game {
     this.playerHud = new PlayerHud(document.querySelector("#player-hud"), this.advisors);
     this.advisorPanel = new AdvisorPanel(document.querySelector("#advisor-window"),
       document.querySelector("#open-advisors"), this.advisors, () => this.toggleAdvisors());
+    this.sessionActive = false;
     this.lastFrameTime = performance.now();
     this.resize = this.resize.bind(this);
     this.animate = this.animate.bind(this);
@@ -34,6 +37,7 @@ export class Game {
     const { image, cities, elections } = await loadGameAssets();
     this.elections = elections;
     this.cities = cities;
+    this.scenarioDefinitions = cities.map(({ id, name, color, population, partyVotes }) => ({ id, name, color, population, partyVotes: structuredClone(partyVotes) }));
     this.map.setMap(prepareMap(image, cities));
     this.mapModes = new MapModeMenu(document.querySelector("#map-modes"), (mode) => this.map.setMode(mode));
     this.resize();
@@ -43,6 +47,14 @@ export class Game {
       save: () => this.saves.save(captureGame(this)),
       load: () => this.loadSavedGame(),
     });
+    this.menu = new MainMenu(document.querySelector("#main-menu"), document.querySelector("#game-world"), {
+      newGame: () => this.newGame(), loadGame: () => this.loadSavedGame(),
+      hasSession: () => this.sessionActive,
+      hasSave: async () => (await this.saves.load()) !== null,
+      cancelInput: () => this.navigation.cancel(),
+    });
+    document.querySelector("#open-main-menu").addEventListener("click", () => void this.menu.open());
+    void this.menu.open();
     requestAnimationFrame(this.animate);
   }
 
@@ -50,35 +62,14 @@ export class Game {
     const snapshot = await this.saves.load();
     if (snapshot === null) return false;
     const restored = restoreGame(snapshot, this);
-    this.navigation.cancel();
-    this.panel.setOpen(false, { immediate: true });
-    this.advisorPanel.setOpen(false, { immediate: true });
-    this.advisors = restored.advisors;
-    this.parties = restored.parties;
-    for (const province of restored.provinces) {
-      const city = this.cities.find(({ id }) => id === province.id);
-      city.citizenGroups = province.citizenGroups;
-      city.municipalityPartyId = province.municipalityPartyId;
-      this.elections.recordProvince(city.id, city.citizenGroups);
-    }
-    this.playerHud.setSystem(this.advisors);
-    this.advisorPanel.setSystem(this.advisors);
-    const { view } = restored;
-    this.panel.distributionTabs.select(view.provinceTab);
-    this.advisorPanel.tabs.select(view.advisorTab);
-    this.map.setMode(view.mapMode);
-    this.mapModes.selectedMode = view.mapMode;
-    this.mapModes.refresh();
-    const city = this.cities.find(({ id }) => id === view.selectedProvinceId) ?? null;
-    this.panel.city = city;
-    if (city) this.panel.showCity(city);
-    this.map.updateHighlight(city);
-    this.panel.setOpen(view.panel === "province", { immediate: true });
-    this.advisorPanel.setOpen(view.panel === "advisors", { immediate: true });
-    Object.assign(this.map.viewport, { zoom: view.zoom, centerX: view.centerX, centerY: view.centerY });
-    this.resize();
-    this.refreshLanguage();
+    applyGameSession(this, restored);
     return true;
+  }
+
+  newGame() {
+    applyGameSession(this, createNewSession(this.scenarioDefinitions, this.elections));
+    this.saveControls.statusKey = null;
+    this.saveControls.refresh();
   }
 
   bindEvents() {
@@ -92,12 +83,22 @@ export class Game {
     this.app.addEventListener("selectstart", (event) => event.preventDefault());
     this.app.addEventListener("dragstart", (event) => event.preventDefault());
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") this.advisorPanel?.setOpen(false);
-      if ((event.key === "Escape" || event.key.toLowerCase() === "x") && this.panel.isOpen) {
-        this.panel.setOpen(false);
-      } else if (event.key === "F11") {
+      if (event.key === "F11") {
         event.preventDefault();
         void toggleFullscreen(this.errorElement);
+        return;
+      }
+      if (this.menu?.isOpen) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (this.advisorPanel?.isOpen || this.panel.isOpen) {
+          this.advisorPanel?.setOpen(false);
+          this.panel.setOpen(false);
+        } else void this.menu?.open();
+        return;
+      }
+      if (event.key.toLowerCase() === "x" && this.panel.isOpen) {
+        this.panel.setOpen(false);
       }
     });
   }
@@ -152,7 +153,7 @@ export class Game {
     this.advisorPanel.update(elapsed);
     this.map.updateLayout(this.reservedPanelWidth);
     this.mapModes?.updateLayout(this.reservedPanelWidth);
-    this.navigation.update(elapsed);
+    if (!this.menu?.isOpen) this.navigation.update(elapsed);
     this.map.render();
     requestAnimationFrame(this.animate);
   }
